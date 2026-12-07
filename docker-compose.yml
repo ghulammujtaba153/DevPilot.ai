@@ -1,0 +1,42 @@
+# Local/pilot deployment. The database is Neon (DEVPILOT_DATABASE_URL in .env) - no local Postgres.
+#
+# SECURITY NOTE: the worker launches sandbox containers, so it needs access to a container runtime.
+# Mounting the host Docker socket makes the WORKER privileged (never the sandbox). For production,
+# prefer a dedicated sandbox host / microVM service (Firecracker, gVisor, or a managed sandbox) and
+# a remote Docker context instead of the local socket. See docs/threat-model.md.
+services:
+  migrate:
+    build: { context: ., dockerfile: docker/app.Dockerfile }
+    env_file: .env
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+
+  api:
+    build: { context: ., dockerfile: docker/app.Dockerfile }
+    env_file: .env
+    ports: ["8000:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  worker:
+    build: { context: ., dockerfile: docker/app.Dockerfile }
+    env_file: .env
+    command: ["python", "-m", "app.workers.worker"]
+    environment:
+      DEVPILOT_SANDBOX_BACKEND: docker
+      DEVPILOT_WORKSPACE_ROOT: /srv/devpilot/workspaces
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock   # see SECURITY NOTE above
+      # Identical path on both sides: the docker daemon resolves sandbox bind mounts on the HOST.
+      - /srv/devpilot/workspaces:/srv/devpilot/workspaces
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  sandbox-image:
+    build: { context: ., dockerfile: docker/sandbox.Dockerfile }
+    image: devpilot-sandbox:latest
+    profiles: ["build"]

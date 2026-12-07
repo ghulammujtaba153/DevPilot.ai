@@ -1,0 +1,384 @@
+{
+  "project": "DevPilot AI",
+  "spec": "DevPilot_AI_Product_Requirements_Specification_v1.2.html",
+  "phases": [
+    {
+      "name": "Phase 1 - Foundation",
+      "tasks": [
+        {
+          "id": "T01",
+          "title": "Project scaffold, venv, pyproject, .env.example, README",
+          "refs": "Sec 22",
+          "status": "done",
+          "completed_at": "2026-12-04 03:20"
+        },
+        {
+          "id": "T02",
+          "title": "Typed configuration (pydantic-settings), secrets from env only",
+          "refs": "NFR-02",
+          "status": "done",
+          "completed_at": "2026-12-04 02:50"
+        },
+        {
+          "id": "T03",
+          "title": "Structured logging with correlation IDs and secret redaction",
+          "refs": "NFR-11, Sec 24.6",
+          "status": "done",
+          "completed_at": "2026-12-04 02:50"
+        },
+        {
+          "id": "T04",
+          "title": "SQLAlchemy models for all spec tables (tenants, tasks, runs, events, usage, webhooks, outbox, memory)",
+          "refs": "Sec 11, 25.3",
+          "status": "done",
+          "completed_at": "2026-12-04 02:50"
+        },
+        {
+          "id": "T05",
+          "title": "Alembic migrations targeting Neon PostgreSQL",
+          "refs": "Sec 11",
+          "status": "done",
+          "completed_at": "2026-12-04 02:50"
+        },
+        {
+          "id": "T06",
+          "title": "Webhook HMAC-SHA256 signature verification on raw body",
+          "refs": "FR-002, AC-02",
+          "status": "done",
+          "completed_at": "2026-12-04 02:50"
+        },
+        {
+          "id": "T07",
+          "title": "Webhook intake: event/label filtering, delivery-ID idempotency, atomic task + outbox",
+          "refs": "FR-003/004/005, AC-03/04",
+          "status": "done",
+          "completed_at": "2026-12-04 02:50"
+        },
+        {
+          "id": "T08",
+          "title": "Task lifecycle state machine with validated transitions",
+          "refs": "Sec 18",
+          "status": "done",
+          "completed_at": "2026-12-04 02:50"
+        },
+        {
+          "id": "T09",
+          "title": "REST API: health, tasks, events, cancel, retry, repositories, usage + tenant authorization",
+          "refs": "Sec 17, AC-14",
+          "status": "done",
+          "completed_at": "2026-12-04 02:51"
+        }
+      ]
+    },
+    {
+      "name": "Phase 2 - Repository intelligence",
+      "tasks": [
+        {
+          "id": "T10",
+          "title": "GitHub App JWT + short-lived installation token broker",
+          "refs": "FR-006, Sec 24.4",
+          "status": "done",
+          "completed_at": "2026-12-04 02:55"
+        },
+        {
+          "id": "T11",
+          "title": "Repository checkout at recorded base SHA + task branch",
+          "refs": "FR-007, AC-05",
+          "status": "done",
+          "completed_at": "2026-12-04 02:55"
+        },
+        {
+          "id": "T12",
+          "title": "Repository analysis: language/framework/command detection -> profile",
+          "refs": "FR-008",
+          "status": "done",
+          "completed_at": "2026-12-04 02:55"
+        },
+        {
+          "id": "T13",
+          "title": "Relevant-file retrieval with logged rationale and context budget",
+          "refs": "FR-009",
+          "status": "done",
+          "completed_at": "2026-12-04 02:55"
+        }
+      ]
+    },
+    {
+      "name": "Phase 3 - Planning and coding",
+      "tasks": [
+        {
+          "id": "T14",
+          "title": "Provider-neutral model gateway (OpenAI, Anthropic, Qwen, fake) with capability routing + usage",
+          "refs": "FR-019, Sec 14",
+          "status": "done",
+          "completed_at": "2026-12-04 03:15"
+        },
+        {
+          "id": "T15",
+          "title": "Prompt-ingestion security: provenance labels, untrusted-data delimiting, injection signals",
+          "refs": "Sec 24.2",
+          "status": "done",
+          "completed_at": "2026-12-04 03:15"
+        },
+        {
+          "id": "T16",
+          "title": "Planner agent with schema-validated plan + plan policy check",
+          "refs": "FR-010, AC-07",
+          "status": "done",
+          "completed_at": "2026-12-04 03:15"
+        },
+        {
+          "id": "T17",
+          "title": "Sandbox: workspace boundary, path/symlink validation, command policy, resource limits",
+          "refs": "FR-011, Sec 13, 24.5",
+          "status": "done",
+          "completed_at": "2026-12-04 03:15"
+        },
+        {
+          "id": "T18",
+          "title": "Coding agent with sandboxed file tools + diff capture",
+          "refs": "AC-08",
+          "status": "done",
+          "completed_at": "2026-12-04 03:15"
+        }
+      ]
+    },
+    {
+      "name": "Phase 4 - Validation and repair",
+      "tasks": [
+        {
+          "id": "T19",
+          "title": "Testing agent: run configured checks, record command/exit/output/duration truthfully",
+          "refs": "FR-012, AC-09",
+          "status": "done",
+          "completed_at": "2026-12-04 03:15"
+        },
+        {
+          "id": "T20",
+          "title": "Independent review agent with severity-coded findings + verdict",
+          "refs": "FR-013",
+          "status": "done",
+          "completed_at": "2026-12-04 03:15"
+        },
+        {
+          "id": "T21",
+          "title": "Bounded repair loop, budgets, stop conditions, needs_human_attention",
+          "refs": "FR-014/015, AC-10",
+          "status": "done",
+          "completed_at": "2026-12-04 03:15"
+        },
+        {
+          "id": "T22",
+          "title": "LangGraph workflow, routing and Postgres checkpointing",
+          "refs": "Sec 10",
+          "status": "done",
+          "completed_at": "2026-12-04 03:15"
+        }
+      ]
+    },
+    {
+      "name": "Phase 5 - GitHub publication",
+      "tasks": [
+        {
+          "id": "T23",
+          "title": "Publication policy gate + diff safety checks (scope, secrets, protected paths)",
+          "refs": "AC-11, Sec 24.7",
+          "status": "done",
+          "completed_at": "2026-12-04 03:15"
+        },
+        {
+          "id": "T24",
+          "title": "PR publisher: push branch, factual PR body from evidence, never merge",
+          "refs": "FR-016/017, AC-12",
+          "status": "done",
+          "completed_at": "2026-12-04 03:15"
+        },
+        {
+          "id": "T25",
+          "title": "Worker: outbox claim with lease (SKIP LOCKED), recovery of interrupted tasks",
+          "refs": "NFR-04/05/08, AC-13",
+          "status": "done",
+          "completed_at": "2026-12-04 03:15"
+        }
+      ]
+    },
+    {
+      "name": "Phase 6 - Memory, security and hardening",
+      "tasks": [
+        {
+          "id": "T26",
+          "title": "Memory service: scoped retrieval, provenance, redaction, access log, candidate extraction",
+          "refs": "Sec 25",
+          "status": "done",
+          "completed_at": "2026-12-04 03:15"
+        },
+        {
+          "id": "T27",
+          "title": "Secret scanning for context, diffs and logs",
+          "refs": "Sec 24.6",
+          "status": "done",
+          "completed_at": "2026-12-04 03:15"
+        },
+        {
+          "id": "T28",
+          "title": "Usage accounting + organization usage report",
+          "refs": "FR-018/022",
+          "status": "done",
+          "completed_at": "2026-12-04 03:15"
+        },
+        {
+          "id": "T29",
+          "title": "Kill switches: global, tenant, per-task cancellation",
+          "refs": "Sec 24.8",
+          "status": "done",
+          "completed_at": "2026-12-04 03:20"
+        },
+        {
+          "id": "T30",
+          "title": "Security test suite: injection, path traversal, tenant isolation, webhook abuse, authz",
+          "refs": "Sec 24.9",
+          "status": "done",
+          "completed_at": "2026-12-04 03:15"
+        },
+        {
+          "id": "T31",
+          "title": "Docker sandbox image + docker-compose (written; not built here - Docker not installed, see X04)",
+          "refs": "Sec 13",
+          "status": "done",
+          "completed_at": "2026-12-04 03:20"
+        },
+        {
+          "id": "T32",
+          "title": "Docs: architecture, threat model, GitHub App setup, runbooks",
+          "refs": "Sec 22, 24.10",
+          "status": "done",
+          "completed_at": "2026-12-04 03:20"
+        }
+      ]
+    },
+    {
+      "name": "Phase 7 - Multi-user self-service",
+      "tasks": [
+        {
+          "id": "T33",
+          "title": "Per-organization model keys (BYOK): AES-GCM encryption bound to org+provider, key rotation, write-only API, live key verification",
+          "refs": "Sec 22, 24.3",
+          "status": "done",
+          "completed_at": "2026-12-05 01:42"
+        },
+        {
+          "id": "T34",
+          "title": "Per-organization model routing overrides with validation + reviewer-independence warning",
+          "refs": "Sec 14",
+          "status": "done",
+          "completed_at": "2026-12-05 01:42"
+        },
+        {
+          "id": "T35",
+          "title": "Worker resolves each task's org credentials; missing key stops task as needs_human_attention (retryable)",
+          "refs": "NFR, Sec 18",
+          "status": "done",
+          "completed_at": "2026-12-05 01:42"
+        },
+        {
+          "id": "T36",
+          "title": "Team self-service: invites (one-time codes), roles, last-owner protection, personal API tokens",
+          "refs": "Sec 23",
+          "status": "done",
+          "completed_at": "2026-12-05 01:42"
+        },
+        {
+          "id": "T37",
+          "title": "Web console (/console) for keys, routing, team, tokens - strict CSP",
+          "refs": "Sec 23",
+          "status": "done",
+          "completed_at": "2026-12-05 01:42"
+        },
+        {
+          "id": "T38",
+          "title": "More AI providers: Google Gemini, DeepSeek, Mistral, xAI (plus OpenAI, Anthropic, Qwen) via a provider registry; live key verification for each",
+          "refs": "Sec 14",
+          "status": "done",
+          "completed_at": "2026-12-05 02:48"
+        },
+        {
+          "id": "T39",
+          "title": "In-app Help: getting started, where to get each key, what each step does, roles, FAQ (also before sign-in)",
+          "refs": "Sec 23",
+          "status": "done",
+          "completed_at": "2026-12-05 02:48"
+        },
+        {
+          "id": "T40",
+          "title": "Next.js web app (frontend/): dashboard, tasks with live progress/review/timeline, usage, keys, routing, team, account; /api proxy to FastAPI; GET /tasks list endpoint",
+          "refs": "Sec 23",
+          "status": "done",
+          "completed_at": "2026-12-06 16:52"
+        },
+        {
+          "id": "T41",
+          "title": "Email + password accounts: sign up (creates own organization), log in/out, set/change password, invite with password; scrypt hashing, rate limits, migration 0003",
+          "refs": "Sec 23",
+          "status": "done",
+          "completed_at": "2026-12-06 17:13"
+        },
+        {
+          "id": "T42",
+          "title": "Dashboard 'Connect GitHub': install App on personal account or GitHub org, OAuth-verified installation access, signed state, repo sync, disconnect; migration 0004",
+          "refs": "Sec 23",
+          "status": "done",
+          "completed_at": "2026-12-07 01:23"
+        },
+        {
+          "id": "T43",
+          "title": "Per-organization GitHub tokens (no GitHub credentials on the server): encrypted BYOK token connect, writable-repo sync, issue polling instead of webhooks, token-based clone/push/PR; migration 0005",
+          "refs": "Sec 23",
+          "status": "done",
+          "completed_at": "2026-12-07 04:03"
+        },
+        {
+          "id": "T44",
+          "title": "Dashboard features: run DevPilot from the dashboard, PR review mode (comment-only), in-app notifications, per-repository settings",
+          "status": "done",
+          "refs": "repo_features.py, notifications.py, pr_review.py, /repositories/[id]",
+          "completed_at": "2026-12-07 05:13"
+        }
+      ]
+    },
+    {
+      "name": "Needs your input / external setup",
+      "tasks": [
+        {
+          "id": "X01",
+          "title": "Create Neon project and provide DATABASE_URL; run migrations on a Neon branch",
+          "refs": "Sec 11",
+          "status": "blocked"
+        },
+        {
+          "id": "X02",
+          "title": "Register GitHub App on a test org; provide App ID, private key, webhook secret (AC-01)",
+          "refs": "FR-001",
+          "status": "blocked"
+        },
+        {
+          "id": "X03",
+          "title": "Model keys: each organization now adds its own in /console (platform keys optional); operator sets DEVPILOT_CREDENTIALS_ENCRYPTION_KEYS",
+          "refs": "Sec 14",
+          "status": "blocked"
+        },
+        {
+          "id": "X04",
+          "title": "Install Docker (or choose a managed sandbox) for isolated execution",
+          "refs": "Sec 23",
+          "status": "blocked"
+        },
+        {
+          "id": "X05",
+          "title": "End-to-end pilot on a test repository + benchmark evaluation",
+          "refs": "Sec 16, 19",
+          "status": "blocked"
+        }
+      ]
+    }
+  ]
+}

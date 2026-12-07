@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>DevPilot AI — Console</title>
+<link rel="stylesheet" href="/console/console.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3z"/><path d="m10.3 13.7 4.2-4.2"/></svg></span>
+    <span class="brand-name">DevPilot AI</span>
+    <span class="brand-tag">Console</span>
+  </div>
+  <div id="session" class="session" hidden>
+    <label class="org-switch">
+      <span class="sr-only">Organization</span>
+      <select id="org" aria-label="Organization"></select>
+    </label>
+    <span id="role" class="badge role"></span>
+    <span class="user">
+      <span id="avatar" class="avatar" aria-hidden="true"></span>
+      <span id="who" class="who"></span>
+    </span>
+    <button type="button" id="logout" class="btn ghost small" title="Sign out">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg>
+      <span class="hide-sm">Sign out</span>
+    </button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside id="sidebar" class="sidebar" hidden>
+    <nav role="tablist" aria-label="Console sections" aria-orientation="vertical">
+      <button type="button" role="tab" data-tab="creds" aria-controls="tab-creds">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M17 6l3 3M14.5 8.5l2 2"/></svg>
+        Model keys
+      </button>
+      <button type="button" role="tab" data-tab="routing" aria-controls="tab-routing">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="6" r="2.5"/><circle cx="5.5" cy="18" r="2.5"/><circle cx="18.5" cy="12" r="2.5"/><path d="M8 6h3a4 4 0 0 1 4 4v.2M8 18h3a4 4 0 0 0 4-4v-.2"/></svg>
+        Model routing
+      </button>
+      <button type="button" role="tab" data-tab="team" aria-controls="tab-team">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg>
+        Team
+      </button>
+      <button type="button" role="tab" data-tab="account" aria-controls="tab-account">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        Account
+      </button>
+      <button type="button" role="tab" data-tab="help" aria-controls="tab-help">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .9-1 1.6v.4M12 17.4v.1"/></svg>
+        Help
+      </button>
+    </nav>
+  </aside>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============================================================ sign in -->
+    <section id="login" class="auth" hidden>
+      <div class="card auth-card">
+        <div class="auth-head">
+          <span class="logo lg" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3z"/><path d="m10.3 13.7 4.2-4.2"/></svg></span>
+          <h1>Sign in to DevPilot</h1>
+          <p class="muted">Turn labelled GitHub issues into reviewed pull requests.</p>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="Sign-in method">
+          <button type="button" role="tab" data-auth="token" class="active" aria-selected="true">API token</button>
+          <button type="button" role="tab" data-auth="invite" aria-selected="false">Invite code</button>
+        </div>
+
+        <form id="login-form" class="stack" data-auth-panel="token">
+          <label class="field">
+            <span>API token</span>
+            <input id="login-token" type="password" autocomplete="off" placeholder="dp_…" required>
+          </label>
+          <p class="muted small">Kept only in this browser tab (sessionStorage) and cleared when you close it.</p>
+          <button type="submit" class="btn block">Sign in</button>
+        </form>
+
+        <form id="accept-form" class="stack" data-auth-panel="invite" hidden>
+          <label class="field">
+            <span>Invite code</span>
+            <input id="accept-code" type="password" autocomplete="off" placeholder="dpi_…" required>
+          </label>
+          <label class="field">
+            <span>Your name <em>(optional)</em></span>
+            <input id="accept-name" type="text" autocomplete="name" placeholder="Ada Lovelace">
+          </label>
+          <button type="submit" class="btn block">Accept invite</button>
+          <p class="muted small">Already have an account? Sign in with your token first, then accept the invite from
+            <b>Account</b>.</p>
+        </form>
+
+        <div class="auth-foot">
+          <button type="button" id="login-help" class="btn link">Help &amp; supported AI providers</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="no-org" class="alert warn" hidden>
+      You are not a member of any organization yet. Accept an invite under <b>Account</b>, or ask an admin to invite you.
+    </div>
+
+    <!-- ============================================================ model keys -->
+    <section id="tab-creds" class="panel" role="tabpanel" hidden>
+      <div class="panel-head">
+        <h2>Model provider keys</h2>
+        <p class="muted">Your organization's own API keys. They are encrypted at rest, used only for your
+          organization's tasks, and can never be read back. Only a short hint is shown.</p>
+      </div>
+
+      <div id="creds-locked" class="alert info" hidden>Only organization admins can view or change model keys.</div>
+      <div id="creds-alert" class="alert bad" hidden></div>
+
+      <div id="creds-card" class="card">
+        <div class="card-head"><h3>Providers</h3></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Provider</th><th>Key</th><th>Status</th><th>Used by routing</th><th>Tasks will use</th><th class="right"><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody id="creds-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="cred-card" class="card">
+        <div class="card-head">
+          <h3>Add or replace a key</h3>
+          <p class="muted">Saving a key for a provider that already has one replaces it.</p>
+        </div>
+        <form id="cred-form" class="form-grid">
+          <label class="field">
+            <span>Provider</span>
+            <select id="cred-provider"></select>
+          </label>
+          <label class="field grow">
+            <span>API key</span>
+            <input id="cred-key" type="password" autocomplete="off" placeholder="Paste key" required>
+          </label>
+          <label class="field" id="cred-base-field">
+            <span>Endpoint</span>
+            <select id="cred-base"></select>
+          </label>
+          <div class="form-actions">
+            <label class="check"><input id="cred-verify" type="checkbox" checked> Verify with provider</label>
+            <button type="submit" class="btn">Save key</button>
+          </div>
+        </form>
+        <div id="cred-help" class="hint"></div>
+        <p class="muted small">Want a provider other than the default? Add its key here, then pick its models in
+          <b>Model routing</b>. New here? See <b>Help</b>.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ routing -->
+    <section id="tab-routing" class="panel" role="tabpanel" hidden>
+      <div class="panel-head">
+        <h2>Model routing</h2>
+        <p class="muted">Which <code>provider:model</code> handles each step. Leave a field blank to use the platform default.</p>
+      </div>
+
+      <ul id="routing-warnings" class="alert warn list" hidden></ul>
+      <div id="routing-readonly" class="alert info" hidden>Read-only: only organization admins can change routing.</div>
+
+      <datalist id="model-suggestions"></datalist>
+      <form id="routing-form" class="card">
+        <div class="table-wrap">
+          <table class="routing">
+            <thead><tr><th>Step</th><th>Override</th><th>Currently used</th></tr></thead>
+            <tbody id="routing-body"></tbody>
+          </table>
+        </div>
+        <div id="routing-actions" class="card-foot">
+          <button type="button" id="routing-reset" class="btn secondary">Reset to defaults</button>
+          <button type="submit" class="btn">Save routing</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============================================================ team -->
+    <section id="tab-team" class="panel" role="tabpanel" hidden>
+      <div class="panel-head">
+        <h2>Team</h2>
+        <p class="muted">People who can use DevPilot in this organization.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Members</h3></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Member</th><th>Role</th><th class="right"><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody id="members-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="invite-card" class="card">
+        <div class="card-head">
+          <h3>Invite a teammate</h3>
+          <p class="muted">Creates a one-time code. Send it to them privately.</p>
+        </div>
+        <form id="invite-form" class="form-grid">
+          <label class="field grow">
+            <span>Email</span>
+            <input id="invite-email" type="email" autocomplete="off" placeholder="teammate@company.com" required>
+          </label>
+          <label class="field">
+            <span>Role</span>
+            <select id="invite-role"><option>member</option><option>viewer</option><option>admin</option><option>owner</option></select>
+          </label>
+          <div class="form-actions"><button type="submit" class="btn">Create invite</button></div>
+        </form>
+        <div id="invite-result" class="secret" hidden></div>
+
+        <h4>Invites</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Email</th><th>Role</th><th>Status</th><th class="right"><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody id="invites-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ account -->
+    <section id="tab-account" class="panel" role="tabpanel" hidden>
+      <div class="panel-head">
+        <h2>Account</h2>
+        <p class="muted">Personal API tokens and organization invites.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>My API tokens</h3>
+          <p class="muted">Use a token to sign in here or to call the DevPilot API. Revoke tokens you no longer use.</p>
+        </div>
+        <form id="token-form" class="form-grid">
+          <label class="field grow">
+            <span>Token name</span>
+            <input id="token-name" type="text" placeholder="e.g. laptop" required maxlength="100">
+          </label>
+          <div class="form-actions"><button type="submit" class="btn">Create token</button></div>
+        </form>
+        <div id="token-result" class="secret" hidden></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Created</th><th>Status</th><th class="right"><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody id="tokens-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Join another organization</h3>
+          <p class="muted">Paste the invite code an admin sent you.</p>
+        </div>
+        <form id="accept-form-2" class="form-grid">
+          <label class="field grow">
+            <span>Invite code</span>
+            <input id="accept-code-2" type="password" autocomplete="off" placeholder="dpi_…" required>
+          </label>
+          <div class="form-actions"><button type="submit" class="btn">Accept invite</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================================ help -->
+    <section id="tab-help" class="panel" role="tabpanel" hidden>
+      <div class="panel-head">
+        <h2>Help</h2>
+        <p class="muted">Getting started, supported providers and common questions.</p>
+      </div>
+
+      <div class="card">
+        <h3>Getting started (organization owner/admin)</h3>
+        <ol class="steps">
+          <li>Install the DevPilot GitHub App on your GitHub organization and pick the repositories it may work on.</li>
+          <li>Sign in here with the API token your operator gave you (or redeem an invite code).</li>
+          <li><b>Model keys</b>: choose a provider (Anthropic, OpenAI, Gemini, …), paste your API key and <b>Save key</b>.
+            The key is checked with the provider before it is stored.</li>
+          <li>Using a provider other than the default (Claude)? Open <b>Model routing</b> and set each step to
+            <code>provider:model</code>, e.g. <code>gemini:gemini-2.5-pro</code> or <code>openai:gpt-5</code>.</li>
+          <li><b>Team</b>: invite your teammates. Send them the one-time code privately.</li>
+          <li>In GitHub, add the label <code>devpilot</code> to an issue. DevPilot opens a pull request for a human to review.
+            It never merges.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>Supported AI providers and where to get a key</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Provider</th><th>Name in routing</th><th>Key</th><th>Example models</th></tr></thead>
+            <tbody id="help-providers"></tbody>
+          </table>
+        </div>
+        <p class="muted small">Usage is billed by the provider to <b>your</b> account. Cost estimates in DevPilot's usage
+          report currently cover Claude models only; other providers still show token counts.</p>
+      </div>
+
+      <div class="card">
+        <h3>What each step does</h3>
+        <div class="table-wrap"><table><tbody id="help-caps"></tbody></table></div>
+      </div>
+
+      <div class="card">
+        <h3>Roles</h3>
+        <div class="table-wrap">
+          <table><tbody>
+            <tr><td><span class="badge role role-owner">owner</span></td><td class="desc">Everything an admin can do, plus grant/remove owners. An organization always keeps at least one owner.</td></tr>
+            <tr><td><span class="badge role role-admin">admin</span></td><td class="desc">Manage model keys and routing, invite and remove members, change roles (except owner).</td></tr>
+            <tr><td><span class="badge role role-member">member</span></td><td class="desc">Use DevPilot, see tasks, the team and routing; cancel or retry tasks.</td></tr>
+            <tr><td><span class="badge role role-viewer">viewer</span></td><td class="desc">Read-only access to tasks and the team.</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>FAQ</h3>
+        <div class="faq">
+          <details><summary>Can anyone see my API key after I save it?</summary>
+            <p>No. Keys are encrypted and can never be read back, not even by admins. Only a short hint is shown. To change a key, save a new one.</p></details>
+          <details><summary>Is my key shared with other organizations?</summary>
+            <p>No. Each key is encrypted for your organization only and is used only for your organization's tasks.</p></details>
+          <details><summary>A task stopped with "credentials: no API key configured…"</summary>
+            <p>The model routing uses a provider your organization has no key for. Add the key (or change routing), then retry the task.</p></details>
+          <details><summary>"rejected this API key"</summary>
+            <p>The provider said the key is invalid, expired, or lacks API access/billing. Create a new key on the provider's site.</p></details>
+          <details><summary>"could not reach provider"</summary>
+            <p>A network problem or provider outage. Try again, or untick "Verify with provider" to save it anyway.</p></details>
+          <details><summary>Why use a different model for review?</summary>
+            <p>The reviewer should not share the coder's blind spots. The routing tab warns you if they are the same.</p></details>
+          <details><summary>Which endpoint should I choose?</summary>
+            <p>Leave "Default endpoint" unless your key belongs to a regional endpoint (e.g. Qwen China). Only endpoints approved by your operator are listed.</p></details>
+          <details><summary>I lost my API token</summary>
+            <p>Ask an admin to invite you again, or create a new token under <b>Account</b> while signed in. Revoke tokens you no longer use.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <form method="dialog">
+    <h3 id="confirm-title">Are you sure?</h3>
+    <p id="confirm-msg" class="muted"></p>
+    <div class="dialog-actions">
+      <button type="submit" value="cancel" class="btn secondary">Cancel</button>
+      <button type="submit" value="ok" id="confirm-ok" class="btn danger-solid">Confirm</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="/console/console.js"></script>
+</body>
+</html>

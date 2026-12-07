@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, "Liberation Mono", monospace;
+
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f3f6;
+  --color-border: #e3e6eb;
+  --color-fg: #14171c;
+  --color-muted: #5f6774;
+  --color-accent: #4f46e5;
+  --color-accent-fg: #ffffff;
+  --color-accent-soft: #eef0ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0c0e12;
+    --color-surface: #14171d;
+    --color-surface-2: #1b1f27;
+    --color-border: #2a2f39;
+    --color-fg: #e8eaee;
+    --color-muted: #9aa2b1;
+    --color-accent: #818cf8;
+    --color-accent-fg: #0c0e12;
+    --color-accent-soft: #1e2140;
+  }
+}
+
+html { color-scheme: light dark; }
+body { background: var(--color-bg); color: var(--color-fg); }
+
+@layer components {
+  .input {
+    @apply w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-fg placeholder:text-muted/70
+      outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/25 disabled:opacity-60;
+  }
+  .label { @apply mb-1.5 block text-sm font-medium text-fg; }
+  .hint { @apply mt-1 text-xs text-muted; }
+  .link { @apply text-accent underline-offset-2 hover:underline; }
+  .code { @apply rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[0.8em]; }
+}
+
+dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+
+/* Hand cursor on everything clickable (Tailwind v4 resets buttons to the default arrow). */
+@layer base {
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]), [role="tab"], summary, label[for], select,
+  input[type="checkbox"], input[type="radio"], input[type="submit"], input[type="button"] { cursor: pointer; }
+  button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+}

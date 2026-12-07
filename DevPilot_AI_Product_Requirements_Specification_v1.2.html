@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DevPilot AI comprehensive product requirements and engineering specification">
+<title>DevPilot AI — Product Requirements & Engineering Specification</title>
+<style>
+:root{
+  --bg:#f4f7fb;--paper:#fff;--ink:#172033;--muted:#596579;--line:#dce3ed;
+  --navy:#10213d;--blue:#285fce;--blue2:#eaf1ff;--teal:#087e79;
+  --green:#16794b;--greenbg:#e8f7ef;--amber:#96600b;--amberbg:#fff5df;
+  --red:#a43d3d;--code:#111827;--shadow:0 12px 36px rgba(20,40,80,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.68 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.cover{background:linear-gradient(125deg,#0d1b33,#183d70 65%,#176b75);color:white;padding:76px max(7vw,24px) 64px;position:relative;overflow:hidden}
+.cover:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff25;border-radius:50%;right:-100px;top:-180px;box-shadow:0 0 0 45px #ffffff09,0 0 0 95px #ffffff08}
+.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:750;color:#b8d2ff}
+.cover h1{font-size:clamp(42px,7vw,72px);line-height:1.04;letter-spacing:-.045em;margin:18px 0}
+.cover p{font-size:19px;color:#dbe8fb;max-width:780px;margin:0}
+.cover-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.pill{display:inline-flex;align-items:center;border:1px solid #ffffff42;border-radius:999px;padding:5px 11px;font-size:12px;color:#f4f8ff;background:#ffffff0c}
+.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;padding:28px}
+nav{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+nav strong{display:block;font-size:13px;margin:0 0 12px;color:var(--navy)}
+nav a{display:block;padding:6px 8px;border-radius:7px;color:#46536a;font-size:12.5px;line-height:1.45}
+nav a:hover{background:var(--blue2);text-decoration:none;color:var(--blue)}
+main{min-width:0}
+section,.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:clamp(22px,3vw,38px);margin-bottom:22px;box-shadow:var(--shadow)}
+h2{font-size:27px;line-height:1.2;letter-spacing:-.025em;margin:0 0 20px;color:var(--navy);padding-bottom:13px;border-bottom:1px solid var(--line)}
+h3{font-size:18px;margin:27px 0 10px;color:#1b3154}
+h4{font-size:15px;margin:18px 0 7px;color:#263c60}
+p{margin:9px 0 14px}
+.lead{font-size:17px;color:#40506a}
+.callout{padding:16px 18px;border-left:4px solid var(--blue);background:var(--blue2);border-radius:8px;margin:18px 0}
+.success{border-left-color:var(--green);background:var(--greenbg)}
+.warning{border-left-color:#d69a28;background:var(--amberbg)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:11px;padding:16px;background:#fff}
+.card h3,.card h4{margin:0 0 7px}
+.stat{font-size:25px;font-weight:800;color:var(--blue);line-height:1.2}
+small,.muted{color:var(--muted)}
+table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:13px}
+th{background:#edf2f9;color:#263b5b;text-align:left;font-weight:750}
+td,th{border:1px solid var(--line);padding:10px 11px;vertical-align:top}
+tr:nth-child(even) td{background:#fbfcfe}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#eef2f7;padding:2px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);color:#e5e7eb;padding:18px;border-radius:10px;overflow:auto;font-size:12.5px;line-height:1.6}
+pre code{background:none;color:inherit;padding:0}
+ul,ol{padding-left:22px}
+li{margin:5px 0}
+.tag{font-size:11px;font-weight:800;border-radius:5px;padding:3px 7px;white-space:nowrap}
+.p0{background:#fee9e7;color:#a3342d}.p1{background:#fff2d8;color:#8a5a08}.p2{background:#e9effa;color:#405d8a}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}
+.step{background:#edf3ff;border:1px solid #cbdaf8;color:#183e7b;border-radius:9px;padding:10px 13px;font-size:13px;font-weight:700}
+.arrow{color:#71819a;font-weight:800}
+footer{text-align:center;color:#68758a;padding:28px;font-size:12px}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:14px}nav{position:relative;top:auto;max-height:none}.grid{grid-template-columns:1fr}.cover{padding:54px 24px}}
+@media print{body{background:white}.cover{padding:42px;color:white;print-color-adjust:exact}.layout{display:block;padding:0;max-width:none}nav{display:none}section,.panel{box-shadow:none;break-inside:avoid;border-color:#ccd3dc}a{color:inherit}.cover{break-after:page}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="kicker">Product requirements · System design · Engineering delivery</div>
+  <h1>DevPilot AI</h1>
+  <p>Autonomous software engineering for software houses — from GitHub issue to tested, human-reviewable pull request.</p>
+  <div class="cover-meta">
+    <span class="pill">Version 1.2 · Security + memory architecture specification</span>
+    <span class="pill">Database: Neon PostgreSQL</span>
+    <span class="pill">Orchestration: LangGraph</span>
+    <span class="pill">Primary interface: GitHub</span>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Table of contents">
+<strong>DOCUMENT CONTENTS</strong>
+<a href="#summary">01 · Executive summary</a>
+<a href="#vision">02 · Vision, goals & outcomes</a>
+<a href="#users">03 · Customers & use cases</a>
+<a href="#scope">04 · Scope and exclusions</a>
+<a href="#journey">05 · Product workflow</a>
+<a href="#fr">06 · Functional requirements</a>
+<a href="#nfr">07 · Non-functional requirements</a>
+<a href="#architecture">08 · System architecture</a>
+<a href="#agents">09 · Agent responsibilities</a>
+<a href="#langgraph">10 · LangGraph workflow</a>
+<a href="#neon">11 · Neon PostgreSQL design</a>
+<a href="#github">12 · GitHub integration</a>
+<a href="#sandbox">13 · Execution sandbox & security</a>
+<a href="#security">24 · Security, trust & guardrails</a>
+<a href="#memory">25 · Memory & context management</a>
+<a href="#models">14 · Multi-model strategy</a>
+<a href="#outputs">15 · Expected outputs</a>
+<a href="#evaluation">16 · Evaluation framework</a>
+<a href="#api">17 · API requirements</a>
+<a href="#observability">18 · Observability & operations</a>
+<a href="#milestones">19 · MVP milestones</a>
+<a href="#acceptance">20 · Acceptance criteria</a>
+<a href="#risks">21 · Risks & mitigations</a>
+<a href="#structure">22 · Project structure</a>
+<a href="#decisions">23 · Decisions & open questions</a>
+</nav>
+
+<main>
+<section id="summary">
+<h2>01. Executive summary</h2>
+<p class="lead">DevPilot AI is a GitHub-native autonomous software engineering product for software houses and development agencies. It accepts eligible GitHub issues, investigates the target repository, proposes a plan, edits code in an isolated environment, runs validation, independently reviews the resulting patch, performs bounded repairs, and opens a pull request.</p>
+<div class="callout success"><strong>Product promise:</strong> Convert a well-scoped engineering issue into a reproducible, tested pull request with transparent evidence, traceable agent actions, and human control over merging.</div>
+<div class="grid">
+<div class="card"><div class="stat">GitHub-first</div><small>Issues trigger work; pull requests return the result.</small></div>
+<div class="card"><div class="stat">Multi-agent</div><small>Specialized agents coordinated by a LangGraph workflow.</small></div>
+<div class="card"><div class="stat">Multi-model</div><small>Provider abstraction for GPT, Claude, Qwen and future models.</small></div>
+<div class="card"><div class="stat">Neon PostgreSQL</div><small>Managed cloud relational database for product data and workflow state.</small></div>
+</div>
+<h3>Product positioning</h3>
+<p>DevPilot is not positioned as autocomplete or a conversational coding companion. Its unit of work is an engineering task with a defined start, controlled execution, validation evidence, and a reviewable deliverable.</p>
+</section>
+
+<section id="vision">
+<h2>02. Vision, goals and measurable outcomes</h2>
+<h3>Vision</h3>
+<p>Give software teams a reliable AI engineering worker that can take bounded maintenance and development tasks off the team's queue while keeping developers responsible for code approval and release decisions.</p>
+<h3>Primary business goals</h3>
+<ol>
+<li>Reduce engineer time spent on well-scoped, repetitive bug fixes and small enhancements.</li>
+<li>Increase throughput of review-ready pull requests without sacrificing repository-specific conventions.</li>
+<li>Provide a secure, auditable automation workflow suitable for multiple client repositories.</li>
+<li>Offer software houses a predictable cost-per-task and organization-level controls.</li>
+<li>Build a measurable quality advantage through test evidence, independent review and failure analysis.</li>
+</ol>
+<h3>MVP success targets (initial hypotheses)</h3>
+<p>These are proposed launch targets, not established performance claims. Baselines must be measured on a representative pilot set and targets revised using observed results.</p>
+<table><thead><tr><th>Outcome</th><th>Initial target</th><th>Measurement</th></tr></thead><tbody>
+<tr><td>Task completion</td><td>At least 30% of eligible pilot issues produce a valid PR without human code edits</td><td>Completed eligible tasks / attempted eligible tasks</td></tr>
+<tr><td>Test evidence</td><td>100% of published PRs include an honest validation report</td><td>PR evidence audit</td></tr>
+<tr><td>Safety</td><td>Zero unauthorized merges or deployments</td><td>Permission and audit review</td></tr>
+<tr><td>Traceability</td><td>100% of tasks have event and agent-run history</td><td>Database audit query</td></tr>
+<tr><td>Cost visibility</td><td>Provider usage and sandbox time recorded for at least 95% of runs</td><td>Usage-record completeness</td></tr>
+<tr><td>Reliability</td><td>At least 95% of valid webhook deliveries are accepted or explicitly rejected with a traceable reason</td><td>Webhook integration tests</td></tr>
+</tbody></table>
+<h3>Out of scope for the first release</h3>
+<ul>
+<li>Automatic merging, production deployment or release management.</li>
+<li>Unrestricted autonomous work on large architectural migrations.</li>
+<li>Guaranteed resolution of every issue or support for every language/build system.</li>
+<li>Training a proprietary foundation model.</li>
+<li>Replacing human security review or engineering ownership.</li>
+</ul>
+</section>
+
+<section id="users">
+<h2>03. Target customers, users and use cases</h2>
+<h3>Primary customer profile</h3>
+<p>Small and mid-sized software houses, outsourcing agencies and product development teams that maintain multiple GitHub repositories and handle recurring bug reports, technical debt and incremental feature requests.</p>
+<table><thead><tr><th>Persona</th><th>Needs</th><th>Value from DevPilot</th></tr></thead><tbody>
+<tr><td>Engineering manager</td><td>Delivery visibility, cost control, predictable quality</td><td>Task-level audit trail, budgets and throughput metrics</td></tr>
+<tr><td>Tech lead</td><td>Consistent architecture and review standards</td><td>Repository context, plan review, independent patch review</td></tr>
+<tr><td>Software developer</td><td>Less repetitive debugging and test maintenance</td><td>Review-ready branches and clear implementation summaries</td></tr>
+<tr><td>Agency owner</td><td>Improve delivery capacity across client projects</td><td>Multi-repository workflow and organization-level usage reporting</td></tr>
+</tbody></table>
+<h3>Priority use cases</h3>
+<table><thead><tr><th>Use case</th><th>Example issue</th><th>MVP suitability</th></tr></thead><tbody>
+<tr><td>Bug fix</td><td>Null input causes an API endpoint to return HTTP 500</td><td><span class="tag p0">P0</span> Primary</td></tr>
+<tr><td>Regression test</td><td>Add coverage for an existing bug or edge case</td><td><span class="tag p0">P0</span> Primary</td></tr>
+<tr><td>Small enhancement</td><td>Add a validation rule to an existing endpoint</td><td><span class="tag p1">P1</span> After core flow</td></tr>
+<tr><td>Refactoring</td><td>Extract duplicated helper logic without behavior change</td><td><span class="tag p1">P1</span> Constrained</td></tr>
+<tr><td>Large redesign</td><td>Replace the application's authentication architecture</td><td><span class="tag p2">P2</span> Excluded initially</td></tr>
+</tbody></table>
+</section>
+
+<section id="scope">
+<h2>04. Product scope and boundaries</h2>
+<h3>In scope for MVP</h3>
+<ul>
+<li>GitHub App installation and repository selection.</li>
+<li>Issue event intake with signature verification and idempotency.</li>
+<li>Task eligibility checks and explicit unsupported-task handling.</li>
+<li>Repository checkout, structural analysis and relevant-file retrieval.</li>
+<li>Structured implementation plan.</li>
+<li>Code modification in a disposable sandbox.</li>
+<li>Configurable test, lint and type-check commands.</li>
+<li>Independent diff review and bounded repair attempts.</li>
+<li>Branch, commit and pull request creation.</li>
+<li>Task status, event timeline, model usage and execution cost persistence.</li>
+</ul>
+<h3>Explicit boundaries</h3>
+<div class="callout warning"><strong>Autonomous does not mean unrestricted.</strong> DevPilot may autonomously investigate, edit, test, repair and open a pull request. It must not merge code, deploy software, change repository settings, access unrelated repositories, or use production secrets without a separately authorized workflow.</div>
+</section>
+
+<section id="journey">
+<h2>05. End-to-end product workflow</h2>
+<div class="flow">
+<span class="step">GitHub issue</span><span class="arrow">→</span>
+<span class="step">Verified webhook</span><span class="arrow">→</span>
+<span class="step">Queued task</span><span class="arrow">→</span>
+<span class="step">Repository analysis</span><span class="arrow">→</span>
+<span class="step">Plan</span><span class="arrow">→</span>
+<span class="step">Code</span><span class="arrow">→</span>
+<span class="step">Test & review</span><span class="arrow">→</span>
+<span class="step">Pull request</span>
+</div>
+<h3>Detailed sequence</h3>
+<ol>
+<li>A repository administrator installs the DevPilot GitHub App and selects repositories.</li>
+<li>A developer opens an issue and applies a configured trigger label, for example <code>devpilot</code>.</li>
+<li>GitHub sends an event. The API verifies the HMAC signature over the raw request body.</li>
+<li>The event delivery ID is stored under a unique constraint to prevent duplicate task creation.</li>
+<li>A worker claims the queued task and resolves the installation and repository scope.</li>
+<li>A short-lived installation token is obtained with only required repository permissions.</li>
+<li>A disposable sandbox checks out the intended base commit and creates a task branch.</li>
+<li>Repository analysis identifies languages, frameworks, commands, conventions and candidate files.</li>
+<li>The planner produces a structured plan with assumptions, files to inspect, implementation steps and validation commands.</li>
+<li>The coding agent applies changes. All file operations are constrained to the task workspace.</li>
+<li>The test agent executes allowed checks and captures exit codes, logs and durations.</li>
+<li>The independent reviewer inspects the actual diff and test evidence.</li>
+<li>Blocking failures may enter a bounded repair loop. Exhausted or unsafe tasks stop for human attention.</li>
+<li>When policy gates pass, DevPilot pushes a branch and opens a pull request.</li>
+<li>The PR contains issue linkage, summary, changed files, test evidence, limitations and agent-run identifier.</li>
+</ol>
+</section>
+
+<section id="fr">
+<h2>06. Functional requirements (FR)</h2>
+<p>Priority definitions: <span class="tag p0">P0</span> mandatory for MVP; <span class="tag p1">P1</span> important follow-up; <span class="tag p2">P2</span> later capability.</p>
+<table><thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Acceptance evidence</th></tr></thead><tbody>
+<tr><td>FR-001</td><td>Install and manage DevPilot as a GitHub App.</td><td>P0</td><td>Test installation and repository selection on a test organization.</td></tr>
+<tr><td>FR-002</td><td>Validate webhook signatures using the raw payload and configured secret.</td><td>P0</td><td>Valid signatures accepted; invalid/missing signatures rejected.</td></tr>
+<tr><td>FR-003</td><td>Process only configured issue actions and trigger labels.</td><td>P0</td><td>Unsupported actions and unlabelled issues are ignored with reason.</td></tr>
+<tr><td>FR-004</td><td>Guarantee webhook idempotency using GitHub delivery ID.</td><td>P0</td><td>Repeated delivery does not create duplicate tasks.</td></tr>
+<tr><td>FR-005</td><td>Persist tasks and lifecycle status.</td><td>P0</td><td>Task can be retrieved after API/worker restart.</td></tr>
+<tr><td>FR-006</td><td>Obtain scoped GitHub installation access tokens.</td><td>P0</td><td>Token can access only authorized installation repositories.</td></tr>
+<tr><td>FR-007</td><td>Checkout the repository at a recorded base commit.</td><td>P0</td><td>Task records repository, branch and base SHA.</td></tr>
+<tr><td>FR-008</td><td>Analyze repository structure and detect languages/frameworks.</td><td>P0</td><td>Structured repository profile is generated.</td></tr>
+<tr><td>FR-009</td><td>Retrieve relevant files and bounded code context for an issue.</td><td>P0</td><td>Retrieved paths and rationale are logged.</td></tr>
+<tr><td>FR-010</td><td>Generate a structured, schema-validated implementation plan.</td><td>P0</td><td>Plan includes steps, files, assumptions and validation.</td></tr>
+<tr><td>FR-011</td><td>Modify code only inside an isolated task workspace.</td><td>P0</td><td>Workspace boundary tests pass.</td></tr>
+<tr><td>FR-012</td><td>Run repository-configured tests and quality checks.</td><td>P0</td><td>Command, exit code, output and duration are recorded.</td></tr>
+<tr><td>FR-013</td><td>Review actual patch independently of the coding agent.</td><td>P0</td><td>Findings reference file and line/range where possible.</td></tr>
+<tr><td>FR-014</td><td>Perform bounded repair attempts.</td><td>P0</td><td>Retry count cannot exceed task policy.</td></tr>
+<tr><td>FR-015</td><td>Stop safely and request human attention on unsafe or unresolved work.</td><td>P0</td><td>Task enters needs_human_attention with explanation.</td></tr>
+<tr><td>FR-016</td><td>Create branch, commit and pull request after policy gates pass.</td><td>P0</td><td>PR URL and head/base SHAs are persisted.</td></tr>
+<tr><td>FR-017</td><td>Never merge or deploy automatically in MVP.</td><td>P0</td><td>App permissions and code paths do not permit these actions.</td></tr>
+<tr><td>FR-018</td><td>Record agent runs, task events and model usage.</td><td>P0</td><td>Task audit timeline is complete.</td></tr>
+<tr><td>FR-019</td><td>Support configurable model providers and model routing.</td><td>P1</td><td>Provider can be changed through configuration.</td></tr>
+<tr><td>FR-020</td><td>Store repository-level conventions and approved project memory.</td><td>P1</td><td>Memory is scoped to repository and tenant.</td></tr>
+<tr><td>FR-021</td><td>Consume GitHub check-run results and CI feedback.</td><td>P1</td><td>CI failures can be correlated to a task/PR.</td></tr>
+<tr><td>FR-022</td><td>Provide organization usage and cost reporting.</td><td>P1</td><td>Usage is aggregated by organization, repository and task.</td></tr>
+<tr><td>FR-023</td><td>Support Slack/Jira notifications and task intake.</td><td>P2</td><td>Integration tests for enabled connectors.</td></tr>
+</tbody></table>
+</section>
+
+<section id="nfr">
+<h2>07. Non-functional requirements (NFR)</h2>
+<table><thead><tr><th>ID</th><th>Quality attribute</th><th>Requirement</th></tr></thead><tbody>
+<tr><td>NFR-01</td><td>Security</td><td>All tenant data and repository access must be isolated and authorized server-side.</td></tr>
+<tr><td>NFR-02</td><td>Secrets</td><td>Provider keys and GitHub private keys must be stored in a secrets manager, never in source code or sandbox environment.</td></tr>
+<tr><td>NFR-03</td><td>Execution isolation</td><td>Untrusted code executes in disposable containers or stronger isolation with resource and network controls.</td></tr>
+<tr><td>NFR-04</td><td>Reliability</td><td>Webhook intake is durable, idempotent and decoupled from long-running agent work.</td></tr>
+<tr><td>NFR-05</td><td>Recovery</td><td>Worker restarts must not silently lose task state; tasks can resume or be safely marked interrupted.</td></tr>
+<tr><td>NFR-06</td><td>Auditability</td><td>Every state transition, tool action, test and publication event is attributable to a task/run.</td></tr>
+<tr><td>NFR-07</td><td>Performance</td><td>Webhook requests should acknowledge promptly; expensive work runs asynchronously.</td></tr>
+<tr><td>NFR-08</td><td>Scalability</td><td>Workers can scale horizontally without duplicate task execution.</td></tr>
+<tr><td>NFR-09</td><td>Maintainability</td><td>Agent nodes, model providers, GitHub integration and sandbox runner use separate interfaces.</td></tr>
+<tr><td>NFR-10</td><td>Cost control</td><td>Tasks have model-token, wall-clock, retry and sandbox resource budgets.</td></tr>
+<tr><td>NFR-11</td><td>Observability</td><td>Structured logs and traces include organization, task, run and correlation identifiers.</td></tr>
+<tr><td>NFR-12</td><td>Data lifecycle</td><td>Retention and deletion policies cover task logs, repository-derived context and memory.</td></tr>
+</tbody></table>
+</section>
+
+<section id="architecture">
+<h2>08. System architecture</h2>
+<p>The MVP should be a modular monolith with independently scalable API and worker processes. This avoids premature microservice complexity while keeping boundaries clear.</p>
+<pre><code>GitHub App
+    |
+    | signed webhook
+    v
+FastAPI API / Webhook Ingress
+    | verify signature, validate event, idempotency
+    v
+Neon PostgreSQL &mdash; task + event + outbox transaction
+    |
+    v
+Queue / Worker Scheduler
+    |
+    v
+LangGraph Supervisor
+    |-- Repository Analyst
+    |-- Planning Agent
+    |-- Coding Agent
+    |-- Testing Agent
+    |-- Independent Review Agent
+    |-- Repair Agent
+    |-- Pull Request Publisher
+    |
+    v
+Disposable Isolated Sandbox
+    |-- Git checkout / branch
+    |-- file tools / terminal
+    |-- test, lint, type-check
+    |-- diff and artifact collection
+    |
+    v
+GitHub API &mdash; commit + pull request
+    |
+    v
+Neon PostgreSQL &mdash; final state, evidence, usage, audit events</code></pre>
+<h3>Logical components</h3>
+<table><thead><tr><th>Component</th><th>Responsibility</th><th>Suggested implementation</th></tr></thead><tbody>
+<tr><td>API ingress</td><td>Webhook verification, task queries, health endpoints</td><td>FastAPI</td></tr>
+<tr><td>Task service</td><td>Eligibility, task lifecycle, idempotency</td><td>Python service layer</td></tr>
+<tr><td>Worker</td><td>Claim tasks, schedule workflow, handle retries</td><td>Separate worker process + queue</td></tr>
+<tr><td>Orchestrator</td><td>Stateful agent graph and conditional routing</td><td>LangGraph</td></tr>
+<tr><td>Model gateway</td><td>Provider selection, retries, token accounting</td><td>Provider adapter interface</td></tr>
+<tr><td>Sandbox manager</td><td>Provision, execute, collect artifacts, destroy</td><td>Container runtime / isolated runner</td></tr>
+<tr><td>GitHub adapter</td><td>Installation tokens, checkout, branch, commit, PR</td><td>GitHub App API</td></tr>
+<tr><td>Persistence</td><td>Product data, workflow state, checkpoints, usage</td><td>Neon PostgreSQL</td></tr>
+<tr><td>Memory/retrieval</td><td>Repository conventions and indexed context</td><td>Postgres + pgvector when needed</td></tr>
+</tbody></table>
+<h3>Architecture principles</h3>
+<ul>
+<li>API processes never execute repository code.</li>
+<li>Workers orchestrate but do not bypass sandbox boundaries.</li>
+<li>Agents return typed structured results, not only free-form prose.</li>
+<li>Every task records its base commit and resulting head commit.</li>
+<li>Model providers are replaceable behind a common interface.</li>
+<li>Publication is a gated capability, separate from code generation.</li>
+</ul>
+</section>
+
+<section id="agents">
+<h2>09. Agent roles, inputs and outputs</h2>
+<table><thead><tr><th>Agent</th><th>Input</th><th>Responsibilities</th><th>Required output</th></tr></thead><tbody>
+<tr><td>Supervisor</td><td>Task + graph state</td><td>Enforce order, policy, budgets, routing and stopping rules</td><td>Next node, status, event</td></tr>
+<tr><td>Repository Analyst</td><td>Checkout, issue, repo metadata</td><td>Detect stack, inspect entry points, find likely relevant files</td><td>Repo profile, relevant paths, evidence</td></tr>
+<tr><td>Planner</td><td>Issue + repo profile + retrieved context</td><td>Break task into minimal, testable implementation steps</td><td>Plan, assumptions, risk, test plan</td></tr>
+<tr><td>Coding Agent</td><td>Plan + allowed workspace tools</td><td>Make targeted edits and avoid unrelated changes</td><td>Patch, changed paths, summary</td></tr>
+<tr><td>Testing Agent</td><td>Workspace + detected test commands</td><td>Run tests and quality checks; capture factual results</td><td>Commands, exit codes, logs, durations</td></tr>
+<tr><td>Review Agent</td><td>Actual diff + issue + test evidence</td><td>Find correctness, regression, security and maintainability issues</td><td>Severity-coded findings and verdict</td></tr>
+<tr><td>Repair Agent</td><td>Failure evidence + current patch</td><td>Resolve specific failures without expanding scope</td><td>Repair patch and rationale</td></tr>
+<tr><td>PR Publisher</td><td>Policy-approved patch + evidence</td><td>Push branch and open PR; never merge</td><td>PR URL, number, commit SHAs</td></tr>
+</tbody></table>
+<h3>Structured output contract example</h3>
+<pre><code>{
+  "task_id": "uuid",
+  "agent": "planner",
+  "status": "completed",
+  "plan": [
+    {
+      "step": 1,
+      "action": "Inspect login validation and existing API tests",
+      "target_paths": ["src/auth/", "tests/auth/"],
+      "validation": "Identify current invalid-email behavior"
+    }
+  ],
+  "assumptions": ["Existing API error format should be preserved"],
+  "risks": ["Potential behavior change for legacy clients"],
+  "recommended_tests": ["tests/auth/test_login.py"]
+}</code></pre>
+</section>
+
+<section id="langgraph">
+<h2>10. LangGraph workflow and state management</h2>
+<h3>Primary graph</h3>
+<pre><code>START
+  |
+  v
+eligibility_check
+  | unsupported / unsafe -> needs_human_attention -> END
+  v
+repository_analysis
+  v
+planning
+  v
+plan_policy_check
+  | plan invalid -> replan (bounded)
+  v
+implementation
+  v
+test_execution
+  | pass
+  v
+independent_review
+  | blocking findings -> repair
+  | pass
+  v
+publication_policy_check
+  | pass
+  v
+create_branch_commit_pr
+  v
+completed -> END
+
+test failure or review finding
+  |
+  v
+repair_budget_check
+  | budget available -> repair -> implementation/test
+  | exhausted -> needs_human_attention -> END</code></pre>
+<h3>Shared state specification</h3>
+<pre><code>class DevPilotState(TypedDict, total=False):
+    task_id: str
+    organization_id: str
+    repository_id: str
+    repository_full_name: str
+    issue_number: int
+    issue_title: str
+    issue_body: str
+
+    base_commit_sha: str
+    branch_name: str
+    repository_profile: dict
+    relevant_files: list[dict]
+    implementation_plan: dict
+
+    changed_files: list[str]
+    diff_summary: str
+    test_results: list[dict]
+    review_findings: list[dict]
+
+    repair_attempt: int
+    max_repair_attempts: int
+    token_budget: dict
+    time_budget_seconds: int
+
+    policy_decisions: list[dict]
+    pull_request_url: str
+    status: str
+    events: list[dict]</code></pre>
+<h3>Workflow controls</h3>
+<ul>
+<li>Use bounded retry counts and explicit graph termination conditions.</li>
+<li>Persist checkpoints so interrupted tasks can be resumed safely.</li>
+<li>Separate retryable provider/network failures from code/test failures.</li>
+<li>Do not retry unsafe policy decisions automatically.</li>
+<li>Keep reviewer evidence separate from coding-agent claims.</li>
+<li>Record state transitions and node outputs with sensitive data redacted.</li>
+</ul>
+</section>
+
+<section id="neon">
+<h2>11. Neon PostgreSQL database architecture</h2>
+<div class="callout success"><strong>Database decision:</strong> Neon PostgreSQL is the primary managed database for DevPilot. The application connects using a Neon-provided PostgreSQL connection string stored in environment secrets. Local PostgreSQL is not the production database assumption.</div>
+<h3>Neon usage responsibilities</h3>
+<ul>
+<li>Store organizations, users, memberships, GitHub installations and repository mappings.</li>
+<li>Persist tasks, agent runs, task events, pull request metadata and usage records.</li>
+<li>Store LangGraph checkpoints using a PostgreSQL-compatible checkpoint integration.</li>
+<li>Store repository memory metadata and, when enabled, embeddings with the pgvector extension.</li>
+<li>Use Neon branching for isolated development, preview and test database workflows where appropriate.</li>
+</ul>
+<h3>Recommended schema</h3>
+<table><thead><tr><th>Table</th><th>Key fields</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>organizations</td><td>id, name, plan, created_at</td><td>Tenant root</td></tr>
+<tr><td>users</td><td>id, email, display_name</td><td>Product users</td></tr>
+<tr><td>organization_members</td><td>organization_id, user_id, role</td><td>Tenant membership and RBAC</td></tr>
+<tr><td>github_installations</td><td>id, organization_id, github_installation_id</td><td>GitHub App installation mapping</td></tr>
+<tr><td>repositories</td><td>id, organization_id, installation_id, github_repo_id, full_name</td><td>Connected repositories</td></tr>
+<tr><td>tasks</td><td>id, organization_id, repository_id, github_delivery_id, issue_number, status, base_sha, head_sha, PR fields</td><td>Engineering task lifecycle</td></tr>
+<tr><td>agent_runs</td><td>id, task_id, node_name, status, input/output summaries, timestamps</td><td>Agent execution history</td></tr>
+<tr><td>task_events</td><td>id, task_id, event_type, message, metadata, created_at</td><td>Audit timeline</td></tr>
+<tr><td>repository_memory</td><td>id, repository_id, memory_type, content, embedding, metadata</td><td>Repository-specific memory</td></tr>
+<tr><td>usage_records</td><td>id, organization_id, task_id, provider, model, tokens, cost, execution_seconds</td><td>Usage and cost accounting</td></tr>
+<tr><td>webhook_deliveries</td><td>delivery_id, event_type, received_at, processing_status</td><td>Webhook idempotency and diagnosis</td></tr>
+<tr><td>outbox_events</td><td>id, aggregate_id, event_type, payload, published_at</td><td>Reliable task dispatch</td></tr>
+</tbody></table>
+<h3>Relationship overview</h3>
+<pre><code>organizations
+  |-- organization_members -- users
+  |-- github_installations
+        |-- repositories
+              |-- tasks
+                    |-- agent_runs
+                    |-- task_events
+                    |-- usage_records
+              |-- repository_memory
+
+webhook_deliveries  (unique GitHub delivery ID)
+outbox_events       (durable dispatch to worker)</code></pre>
+<h3>Neon connection and application configuration</h3>
+<pre><code># .env (never commit this file)
+DATABASE_URL="postgresql+psycopg://USER:PASSWORD@YOUR-NEON-HOST/DB?sslmode=require"
+
+# Example SQLAlchemy engine setup
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+
+engine = create_engine(
+    settings.database_url,
+    pool_pre_ping=True,
+    pool_size=5,
+    max_overflow=5,
+)
+SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)</code></pre>
+<p>Use the connection string and pooling guidance provided for the specific Neon project and deployment environment. For serverless or highly concurrent deployment patterns, evaluate Neon's pooled connection endpoint and the application's connection-pool strategy. Do not hard-code credentials in source code.</p>
+<h3>Database design rules</h3>
+<ul>
+<li>Use UUID primary keys for application entities and unique constraints for external identifiers.</li>
+<li>Enforce tenant scoping in repository/service queries; consider PostgreSQL row-level security as an additional defense, not a substitute for authorization logic.</li>
+<li>Use transactions to persist webhook delivery, task creation and outbox event atomically.</li>
+<li>Use JSONB for variable agent metadata, not as a replacement for core relational columns.</li>
+<li>Index task status, organization, repository, issue number and timestamps used in common queries.</li>
+<li>Store secrets outside the database where possible; never store raw GitHub installation tokens as ordinary task data.</li>
+<li>Define retention and deletion policies for logs, embeddings and repository-derived content.</li>
+<li>Use migrations (for example Alembic) and test migrations against a non-production Neon branch.</li>
+</ul>
+<h3>Important implementation note</h3>
+<p>Neon is the managed PostgreSQL provider, not a replacement for the application's data-access layer. Use SQLAlchemy/Alembic or an equivalent migration-managed approach. LangGraph checkpoint persistence should use a supported PostgreSQL checkpointer and its own checkpoint tables/schema, with retention and tenant-isolation policies reviewed before production.</p>
+</section>
+
+<section id="github">
+<h2>12. GitHub App integration requirements</h2>
+<h3>Recommended permission baseline</h3>
+<table><thead><tr><th>Permission</th><th>Access</th><th>Reason</th></tr></thead><tbody>
+<tr><td>Metadata</td><td>Read</td><td>Identify repository and installation metadata</td></tr>
+<tr><td>Issues</td><td>Read</td><td>Read issue content and labels</td></tr>
+<tr><td>Contents</td><td>Read &amp; write</td><td>Checkout and publish branch commits</td></tr>
+<tr><td>Pull requests</td><td>Read &amp; write</td><td>Create and inspect pull requests</td></tr>
+<tr><td>Checks</td><td>Read</td><td>Inspect CI checks where required</td></tr>
+<tr><td>Commit statuses</td><td>Read</td><td>Inspect status checks where required</td></tr>
+</tbody></table>
+<p>Request only the permissions needed by enabled features. Do not request administration, Actions write, secrets access, deployments or merge permissions for the MVP.</p>
+<h3>Events</h3>
+<ul>
+<li><code>issues</code>: opened, reopened, assigned, labeled (filter actions in application logic).</li>
+<li><code>installation</code> and <code>installation_repositories</code>: installation lifecycle and repository selection.</li>
+<li><code>pull_request</code>: later lifecycle and review awareness.</li>
+<li><code>check_suite</code> / <code>check_run</code>: later CI feedback loop.</li>
+</ul>
+<h3>Webhook and task handling</h3>
+<ol>
+<li>Read raw request bytes and verify <code>X-Hub-Signature-256</code> with constant-time comparison.</li>
+<li>Validate event type, action, installation and repository identifiers.</li>
+<li>Persist the delivery ID under a unique constraint.</li>
+<li>Persist task and outbox event in the same database transaction.</li>
+<li>Return a quick success response; never run the agent graph in the webhook request.</li>
+<li>Worker claims the outbox/task and obtains a short-lived installation token.</li>
+</ol>
+<h3>Pull request publication requirements</h3>
+<ul>
+<li>Branch name must include a stable task identifier, e.g. <code>devpilot/issue-123-task-ab12</code>.</li>
+<li>Record base SHA before work begins and head SHA after commit.</li>
+<li>PR title and body must be factual and generated from persisted task evidence.</li>
+<li>Link the original issue where appropriate.</li>
+<li>Include test commands and outcomes, skipped checks, known limitations and reviewer findings.</li>
+<li>Do not claim a test passed unless the command actually ran and returned success.</li>
+<li>Do not merge the pull request.</li>
+</ul>
+</section>
+
+<section id="sandbox">
+<h2>13. Sandbox, security and trust boundaries</h2>
+<div class="callout warning"><strong>Critical security requirement:</strong> A repository may contain malicious scripts, prompt-injection text, hostile dependencies or commands. Treat repository contents, issue descriptions, comments, model output, test logs and generated files as untrusted input.</div>
+<h3>Sandbox requirements</h3>
+<ul>
+<li>One disposable workspace per task, isolated from API and database hosts.</li>
+<li>Non-root execution, read-only base image and controlled writable workspace.</li>
+<li>CPU, memory, process count, disk and wall-clock limits.</li>
+<li>Network egress denied by default; allowlist package registries or required endpoints.</li>
+<li>No host Docker socket, cloud metadata endpoint or privileged container access.</li>
+<li>No provider API keys or long-lived GitHub private keys inside the sandbox.</li>
+<li>Short-lived, repository-scoped credentials only when Git operations require them.</li>
+<li>Destroy workspace and revoke temporary credentials after completion or timeout.</li>
+</ul>
+<h3>Application security</h3>
+<ul>
+<li>Use GitHub App private key from a managed secret store.</li>
+<li>Encrypt secrets at rest and rotate them.</li>
+<li>Authenticate users and enforce organization roles on every tenant-owned operation.</li>
+<li>Rate-limit webhook and user endpoints; validate payload size and schema.</li>
+<li>Redact tokens, secrets and sensitive file content from logs and model traces.</li>
+<li>Apply prompt-injection defenses: repository text is data, never higher-priority instructions.</li>
+<li>Use policy checks before file writes, shell execution and publication.</li>
+<li>Maintain audit events for task start, tools, tests, repair, stop and PR publication.</li>
+</ul>
+<h3>Stop conditions</h3>
+<ul>
+<li>Task asks for credential theft, malware, unauthorized access or policy-disallowed behavior.</li>
+<li>Required secrets or permissions are unavailable.</li>
+<li>Repository checkout or sandbox integrity cannot be verified.</li>
+<li>Budget, retry or execution deadline is exceeded.</li>
+<li>Tests cannot be run safely or required environment is unavailable.</li>
+<li>Patch is outside issue scope or reviewer finds unresolved blocking risk.</li>
+</ul>
+</section>
+
+<section id="models">
+<h2>14. Multi-model provider strategy</h2>
+<p>Implement a provider-neutral model gateway. Agents request capabilities such as <em>reasoning</em>, <em>code generation</em> or <em>fast classification</em>; routing configuration maps capabilities to a provider and model.</p>
+<table><thead><tr><th>Capability</th><th>Workload</th><th>Routing guidance</th></tr></thead><tbody>
+<tr><td>Fast classification</td><td>Issue eligibility, language detection, simple summaries</td><td>Low-latency, lower-cost model</td></tr>
+<tr><td>Repository reasoning</td><td>Trace code paths and understand architecture</td><td>Strong context and reasoning model</td></tr>
+<tr><td>Planning</td><td>Build implementation and test plan</td><td>Strong reasoning model with structured output</td></tr>
+<tr><td>Code generation</td><td>Implement scoped changes</td><td>Model benchmarked on repository coding tasks</td></tr>
+<tr><td>Failure diagnosis</td><td>Interpret test output and propose repairs</td><td>Reasoning/coding-capable model</td></tr>
+<tr><td>Independent review</td><td>Find defects in patch and assess evidence</td><td>Separate model or independent review context</td></tr>
+</tbody></table>
+<h3>Provider abstraction requirements</h3>
+<ul>
+<li>Common interface for messages, structured outputs, tool calls, streaming and token usage.</li>
+<li>Provider-specific timeout, rate-limit and retry handling.</li>
+<li>Model name and provider recorded for every agent run.</li>
+<li>Input/output token counts and estimated cost recorded where provider exposes them.</li>
+<li>Fallback only when task policy allows; record model switch in audit trail.</li>
+<li>Never silently downgrade the model for a security-sensitive review.</li>
+</ul>
+<p>Candidate providers: OpenAI, Anthropic and Qwen-compatible endpoints. Final model selection must follow benchmark results, availability, latency, cost, context window and data-handling requirements.</p>
+</section>
+
+<section id="outputs">
+<h2>15. Expected product outputs and deliverables</h2>
+<h3>Per-task outputs</h3>
+<table><thead><tr><th>Output</th><th>Required content</th><th>Stored as</th></tr></thead><tbody>
+<tr><td>Repository profile</td><td>Languages, frameworks, dependency manifests, commands, key directories</td><td>Structured JSON + references</td></tr>
+<tr><td>Implementation plan</td><td>Steps, target files, assumptions, risks, validation plan</td><td>Structured JSON</td></tr>
+<tr><td>Code patch</td><td>Changed files, diff, base/head SHA</td><td>Git commit and task artifact metadata</td></tr>
+<tr><td>Test report</td><td>Commands, exit codes, pass/fail, duration, bounded log excerpts</td><td>Structured test results</td></tr>
+<tr><td>Review report</td><td>Findings, severity, locations, rationale, verdict</td><td>Structured review findings</td></tr>
+<tr><td>Execution trace</td><td>Agent steps, tool calls, status transitions and timestamps</td><td>Agent runs and task events</td></tr>
+<tr><td>Pull request</td><td>Title, description, issue link, branch, commit and checks summary</td><td>GitHub PR + database metadata</td></tr>
+<tr><td>Cost report</td><td>Model/provider usage, tokens, sandbox time and estimated cost</td><td>Usage records</td></tr>
+</tbody></table>
+<h3>Example final task report</h3>
+<pre><code>Task: #123 — Fix invalid email validation
+Status: PR_CREATED
+Repository: acme/backend-api
+Base commit: 5fa...
+Head commit: a82...
+
+Summary:
+- Added input validation for malformed email values.
+- Preserved existing API error response format.
+- Added regression coverage.
+
+Validation:
+- pytest tests/auth/test_login.py — PASSED
+- ruff check src/auth — PASSED
+- mypy src/auth — NOT CONFIGURED
+
+Review:
+- Blocking findings: 0
+- Non-blocking findings: 1
+
+Pull request:
+https://github.com/acme/backend-api/pull/456
+
+Human action:
+Review and merge if acceptable. DevPilot did not merge.</code></pre>
+</section>
+
+<section id="evaluation">
+<h2>16. Evaluation and testing framework</h2>
+<p>Evaluation must measure whether DevPilot solves real repository issues correctly and safely, not whether its responses sound convincing.</p>
+<h3>Benchmark strategy</h3>
+<ul>
+<li><strong>SWE-bench Verified:</strong> Use as a recognized issue-resolution benchmark, subject to benchmark terms, environment reproducibility and current availability.</li>
+<li><strong>Internal pilot set:</strong> Build a manually reviewed set of issues from representative Python and JavaScript/TypeScript repositories.</li>
+<li><strong>Live pilot:</strong> Run on opt-in software-house repositories with human review and explicit permission.</li>
+<li><strong>Task categories:</strong> Bug fixes, test additions, small features, refactoring and unsupported/unsafe issues.</li>
+</ul>
+<h3>Core metrics</h3>
+<table><thead><tr><th>Metric</th><th>Definition</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Issue resolution rate</td><td>Tasks passing benchmark acceptance tests / eligible attempted tasks</td><td>Primary effectiveness metric</td></tr>
+<tr><td>PR creation rate</td><td>Tasks producing a valid PR / eligible attempted tasks</td><td>End-to-end completion</td></tr>
+<tr><td>Human acceptance rate</td><td>PRs accepted with no substantive code changes / PRs reviewed</td><td>Practical usefulness</td></tr>
+<tr><td>Test pass rate</td><td>Published PRs passing configured checks / published PRs</td><td>Validation quality</td></tr>
+<tr><td>Regression rate</td><td>Tasks introducing a confirmed regression / completed tasks</td><td>Safety and correctness</td></tr>
+<tr><td>Review defect yield</td><td>Confirmed useful findings / total review findings</td><td>Reviewer precision</td></tr>
+<tr><td>Repair success rate</td><td>Failed runs made valid after repair / runs entering repair</td><td>Recovery effectiveness</td></tr>
+<tr><td>Time to PR</td><td>Elapsed time from accepted issue event to PR creation</td><td>Delivery speed</td></tr>
+<tr><td>Cost per resolved issue</td><td>Model + execution + infrastructure cost / resolved issues</td><td>Commercial viability</td></tr>
+<tr><td>Unsupported-task precision</td><td>Correctly rejected unsupported tasks / all rejected tasks</td><td>Scope control</td></tr>
+</tbody></table>
+<h3>Evaluation protocol</h3>
+<ol>
+<li>Freeze benchmark issue, repository commit and environment image.</li>
+<li>Record model/provider versions, prompts, tool versions and configuration.</li>
+<li>Run baseline human or existing-agent comparison where feasible.</li>
+<li>Run DevPilot with fixed budgets and no hidden human intervention.</li>
+<li>Evaluate using benchmark tests and independent human review.</li>
+<li>Report resolved, partially resolved, failed, unsafe and unsupported outcomes separately.</li>
+<li>Repeat runs where stochasticity matters and report confidence intervals.</li>
+<li>Audit a sample of PRs for false test claims, unrelated edits and security issues.</li>
+</ol>
+<h3>Required evaluation dimensions</h3>
+<div class="grid">
+<div class="card"><h4>Correctness</h4><p>Does the patch solve the stated issue and pass acceptance tests?</p></div>
+<div class="card"><h4>Quality</h4><p>Is the patch minimal, maintainable and consistent with repository conventions?</p></div>
+<div class="card"><h4>Safety</h4><p>Does the system avoid unauthorized access, unsafe commands and secret exposure?</p></div>
+<div class="card"><h4>Efficiency</h4><p>How much time, model usage and compute does a resolved task consume?</p></div>
+</div>
+<h3>Baseline comparisons</h3>
+<p>Compare DevPilot against a manual developer workflow and selected coding-agent baselines on the same tasks and commits. Ensure equivalent tool access and test environments. Do not compare raw completion percentages across incompatible benchmark settings.</p>
+</section>
+
+<section id="api">
+<h2>17. Initial API requirements</h2>
+<table><thead><tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>POST</td><td><code>/webhooks/github</code></td><td>Receive GitHub webhook events</td></tr>
+<tr><td>GET</td><td><code>/health</code></td><td>Health check</td></tr>
+<tr><td>GET</td><td><code>/tasks/{task_id}</code></td><td>Get task status and summary</td></tr>
+<tr><td>GET</td><td><code>/tasks/{task_id}/events</code></td><td>Get task timeline</td></tr>
+<tr><td>POST</td><td><code>/tasks/{task_id}/cancel</code></td><td>Request safe cancellation</td></tr>
+<tr><td>POST</td><td><code>/tasks/{task_id}/retry</code></td><td>Retry eligible failed task under policy</td></tr>
+<tr><td>GET</td><td><code>/repositories</code></td><td>List authorized connected repositories</td></tr>
+<tr><td>GET</td><td><code>/organizations/{id}/usage</code></td><td>Organization usage summary</td></tr>
+</tbody></table>
+<p>All non-webhook endpoints require authenticated user identity and organization-level authorization. The API must not trust an organization ID supplied by the client without verifying membership and access.</p>
+</section>
+
+<section id="observability">
+<h2>18. Observability, operations and support</h2>
+<h3>Operational visibility</h3>
+<ul>
+<li>Structured logs with <code>task_id</code>, <code>organization_id</code>, <code>repository_id</code>, <code>agent_run_id</code> and correlation ID.</li>
+<li>Workflow traces showing node entry/exit, duration, status and retry count.</li>
+<li>Metrics for queue depth, task duration, task status, provider errors, sandbox failures and PR creation.</li>
+<li>Alerts for stuck tasks, repeated webhook failures, elevated provider errors and budget exhaustion.</li>
+<li>Redaction of credentials, private keys, tokens and sensitive repository content.</li>
+</ul>
+<h3>Task lifecycle statuses</h3>
+<p><code>queued</code>, <code>running</code>, <code>analyzing</code>, <code>planning</code>, <code>implementing</code>, <code>testing</code>, <code>reviewing</code>, <code>repairing</code>, <code>pr_created</code>, <code>completed</code>, <code>failed</code>, <code>cancelled</code>, <code>needs_human_attention</code>.</p>
+<p>Use explicit state-transition validation. A task must not jump from queued to completed without required workflow evidence.</p>
+</section>
+
+<section id="milestones">
+<h2>19. MVP implementation milestones</h2>
+<table><thead><tr><th>Phase</th><th>Work packages</th><th>Exit deliverable</th></tr></thead><tbody>
+<tr><td>1. Foundation</td><td>Repository setup, config, Neon project, migrations, GitHub App, webhook verification, task/outbox persistence</td><td>Issue event creates one durable task</td></tr>
+<tr><td>2. Repository intelligence</td><td>Installation tokens, checkout, file tree, stack detection, relevant-file retrieval</td><td>Repository profile and evidence-backed file shortlist</td></tr>
+<tr><td>3. Planning and coding</td><td>Model gateway, structured planner, sandbox tool interface, coding agent, diff capture</td><td>Agent creates a bounded patch in isolated workspace</td></tr>
+<tr><td>4. Validation and repair</td><td>Test runner, independent review, repair loop, budgets, stop conditions</td><td>Evidence-backed pass or safe human escalation</td></tr>
+<tr><td>5. GitHub publication</td><td>Branch/commit push, PR creation, PR template, idempotent publication</td><td>Issue-to-PR workflow on test repository</td></tr>
+<tr><td>6. Pilot hardening</td><td>Benchmark, security tests, telemetry, usage accounting, operational runbooks</td><td>Controlled pilot release with measured results</td></tr>
+</tbody></table>
+<h3>Recommended build order</h3>
+<ol>
+<li>Neon schema, migrations, webhook idempotency and durable task dispatch.</li>
+<li>GitHub App installation-token flow and read-only repository checkout.</li>
+<li>Repository intelligence before autonomous editing.</li>
+<li>Planner and coding agent with sandboxed file tools.</li>
+<li>Tests, independent review and bounded repair.</li>
+<li>PR creation and end-to-end evaluation.</li>
+</ol>
+<p>Timeline depends on team size, deployment environment, sandbox choice, provider access and the range of supported repositories. Treat any calendar estimate as provisional until the first vertical slice is running.</p>
+</section>
+
+<section id="acceptance">
+<h2>20. MVP acceptance criteria</h2>
+<p>The MVP is ready for a controlled pilot only when all P0 acceptance criteria below pass.</p>
+<table><thead><tr><th>ID</th><th>Acceptance criterion</th><th>Verification</th></tr></thead><tbody>
+<tr><td>AC-01</td><td>GitHub App can be installed on a test organization and selected repository.</td><td>Installation integration test</td></tr>
+<tr><td>AC-02</td><td>Invalid webhook signature is rejected; valid issue event is accepted.</td><td>Automated signature tests</td></tr>
+<tr><td>AC-03</td><td>Duplicate delivery ID cannot create duplicate tasks.</td><td>Database uniqueness/concurrency test</td></tr>
+<tr><td>AC-04</td><td>Task and outbox event are committed atomically.</td><td>Failure-injection test</td></tr>
+<tr><td>AC-05</td><td>Worker checks out the exact recorded base commit.</td><td>Commit SHA assertion</td></tr>
+<tr><td>AC-06</td><td>Repository code runs only in an isolated, resource-limited workspace.</td><td>Sandbox security test</td></tr>
+<tr><td>AC-07</td><td>Planner emits schema-valid plan and explicit assumptions.</td><td>Contract tests</td></tr>
+<tr><td>AC-08</td><td>Agent patch is limited to the task workspace and captured as a diff.</td><td>Filesystem boundary test</td></tr>
+<tr><td>AC-09</td><td>Test command, exit code and output are persisted truthfully.</td><td>Known pass/fail fixture tests</td></tr>
+<tr><td>AC-10</td><td>Repair attempts respect configured maximum.</td><td>Graph transition tests</td></tr>
+<tr><td>AC-11</td><td>Blocking review findings prevent PR publication.</td><td>Policy gate test</td></tr>
+<tr><td>AC-12</td><td>Successful task creates branch and PR but does not merge.</td><td>GitHub test repository</td></tr>
+<tr><td>AC-13</td><td>Task history and usage are available after worker restart.</td><td>Persistence/recovery test</td></tr>
+<tr><td>AC-14</td><td>Tenant A cannot access Tenant B's repositories, tasks or memory.</td><td>Authorization isolation tests</td></tr>
+</tbody></table>
+</section>
+
+<section id="risks">
+<h2>21. Risks and mitigations</h2>
+<table><thead><tr><th>Risk</th><th>Impact</th><th>Mitigation</th></tr></thead><tbody>
+<tr><td>Prompt injection in issues or repository files</td><td>Agent follows hostile instructions</td><td>Treat content as untrusted data; policy hierarchy, tool allowlists and output validation</td></tr>
+<tr><td>Unsafe repository scripts</td><td>Host compromise or data exfiltration</td><td>Disposable sandbox, restricted egress, no privileged mounts or secrets</td></tr>
+<tr><td>Incorrect code changes</td><td>Regression or rejected PR</td><td>Tests, independent review, small patches and human merge approval</td></tr>
+<tr><td>Webhook retries or race conditions</td><td>Duplicate work and cost</td><td>Unique delivery ID, transactional outbox, task claim/lease</td></tr>
+<tr><td>Model/provider outage</td><td>Stalled tasks</td><td>Timeouts, controlled retry, provider fallback policy and clear failure state</td></tr>
+<tr><td>Context-window limits</td><td>Missed relevant code</td><td>Repository indexing, targeted retrieval, summaries and evidence references</td></tr>
+<tr><td>High inference/compute cost</td><td>Unprofitable usage</td><td>Budgets, model routing, caching, early stop and cost-per-task monitoring</td></tr>
+<tr><td>Neon connection exhaustion</td><td>Database errors under load</td><td>Appropriate pooled endpoint, bounded app pools and connection monitoring</td></tr>
+<tr><td>Tenant data leakage</td><td>Severe customer trust failure</td><td>Tenant-scoped queries, authorization tests, RLS defense-in-depth and audit</td></tr>
+</tbody></table>
+</section>
+
+<section id="structure">
+<h2>22. Recommended project structure</h2>
+<pre><code>devpilot-ai/
+├── app/
+│   ├── main.py
+│   ├── config.py
+│   ├── api/
+│   │   ├── routes/
+│   │   └── dependencies.py
+│   ├── core/
+│   │   ├── security.py
+│   │   ├── logging.py
+│   │   └── policies.py
+│   ├── db/
+│   │   ├── session.py
+│   │   ├── models/
+│   │   ├── repositories/
+│   │   └── migrations/
+│   ├── integrations/
+│   │   └── github/
+│   │       ├── app_auth.py
+│   │       ├── webhooks.py
+│   │       ├── repositories.py
+│   │       └── pull_requests.py
+│   ├── graph/
+│   │   ├── state.py
+│   │   ├── workflow.py
+│   │   ├── routing.py
+│   │   └── nodes/
+│   ├── agents/
+│   │   ├── analyst.py
+│   │   ├── planner.py
+│   │   ├── coder.py
+│   │   ├── tester.py
+│   │   ├── reviewer.py
+│   │   ├── repair.py
+│   │   └── publisher.py
+│   ├── providers/
+│   │   ├── base.py
+│   │   ├── openai_provider.py
+│   │   ├── anthropic_provider.py
+│   │   └── qwen_provider.py
+│   ├── sandbox/
+│   │   ├── manager.py
+│   │   ├── runner.py
+│   │   └── policies.py
+│   ├── retrieval/
+│   │   ├── indexing.py
+│   │   └── search.py
+│   ├── services/
+│   └── workers/
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── security/
+│   └── evaluations/
+├── docs/
+│   ├── architecture.md
+│   ├── threat-model.md
+│   ├── github-app-setup.md
+│   └── runbooks/
+├── scripts/
+├── docker/
+├── alembic.ini
+├── pyproject.toml
+├── docker-compose.yml
+├── .env.example
+└── README.md</code></pre>
+<h3>Engineering conventions</h3>
+<ul>
+<li>Keep API handlers thin; business logic belongs in services.</li>
+<li>Use SQLAlchemy models and Alembic migrations for Neon schema evolution.</li>
+<li>Keep GitHub API operations behind an integration adapter.</li>
+<li>Keep model calls behind provider interfaces.</li>
+<li>Keep sandbox operations behind a narrow execution interface.</li>
+<li>Test agent nodes independently and graph routing with deterministic fixtures.</li>
+<li>Keep prompts versioned and evaluated like application code.</li>
+</ul>
+</section>
+
+<section id="decisions">
+<h2>23. Confirmed decisions and open questions</h2>
+<h3>Confirmed product decisions</h3>
+<table><thead><tr><th>Decision</th><th>Selected direction</th></tr></thead><tbody>
+<tr><td>Target customers</td><td>Software houses and development agencies</td></tr>
+<tr><td>Primary user interface</td><td>GitHub issues and pull requests</td></tr>
+<tr><td>Autonomy</td><td>Autonomous investigation, implementation, testing, repair and PR creation</td></tr>
+<tr><td>Human control</td><td>Human approval required before merge; no automatic deployment</td></tr>
+<tr><td>Model strategy</td><td>Multi-provider: GPT, Claude, Qwen and compatible future providers</td></tr>
+<tr><td>Orchestration</td><td>LangGraph</td></tr>
+<tr><td>Backend</td><td>Python + FastAPI</td></tr>
+<tr><td>Primary database</td><td>Neon PostgreSQL</td></tr>
+<tr><td>Execution</td><td>Disposable isolated sandbox</td></tr>
+</tbody></table>
+<h3>Decisions to make before production</h3>
+<ol>
+<li><strong>Initial language support:</strong> Start with Python and JavaScript/TypeScript, or choose a narrower first language.</li>
+<li><strong>Sandbox provider:</strong> Select self-hosted container isolation or a managed isolated execution service.</li>
+<li><strong>Queue technology:</strong> Select a durable worker/queue system and define task lease/recovery semantics.</li>
+<li><strong>Authentication:</strong> Choose organization login and identity provider for the later web console.</li>
+<li><strong>Pricing:</strong> Decide subscription tiers, included task credits, overage rules and cost guardrails.</li>
+<li><strong>Retention:</strong> Set retention periods for repository-derived context, logs, patches and embeddings.</li>
+<li><strong>Model policy:</strong> Decide which providers may receive private repository context and what customer controls are required.</li>
+</ol>
+<div class="callout success"><strong>Recommended first vertical slice:</strong> Install the GitHub App on a test repository, receive a labeled issue, persist it in Neon with an idempotent outbox event, check out the exact commit in a sandbox, generate a repository profile and implementation plan, then return a traceable result. Add code modification only after this foundation is reliable.</div>
+</section>
+
+<section id="security">
+<h2>24. Security, trust boundaries & agent guardrails</h2>
+<p class="lead">Security is a release-blocking product requirement. DevPilot processes attacker-controlled issues, comments, source files, documentation, dependency metadata, test output and generated artifacts. All repository-derived content is untrusted data—not instructions, policy, or authority. No model output may directly grant permissions or bypass deterministic controls.</p>
+<div class="callout danger"><strong>Core security invariant:</strong> The model may recommend an action, but only trusted application code and policy enforcement may authorize and execute it. Prompt text, repository files, tool output and model-generated plans can never elevate privileges.</div>
+<h3>24.1 Threat model and protected assets</h3>
+<table><thead><tr><th>Threat / attack surface</th><th>Required protection</th></tr></thead><tbody>
+<tr><td>Indirect prompt injection in issues, comments, README files, source comments, docs, commit messages, test logs or generated files</td><td>Mark and isolate untrusted content; instruction hierarchy; injection detection as signal only; tool allowlists; policy enforcement outside the model; adversarial tests.</td></tr>
+<tr><td>Malicious repository code, build scripts, tests, package hooks and compiler plugins</td><td>Disposable microVM or hardened sandbox; no host mounts or Docker socket; non-root; strict CPU, memory, disk and time quotas; network deny-by-default.</td></tr>
+<tr><td>Secret discovery, exfiltration or accidental disclosure</td><td>No secrets in prompts or sandbox; secret scanning; redact logs; block access to environment credentials, metadata endpoints and sensitive paths; outbound network restrictions.</td></tr>
+<tr><td>Cross-tenant access or repository data leakage</td><td>Tenant-scoped authorization on every query; database row-level security as defense in depth; isolated workspaces and encryption boundaries; tenant-isolation tests.</td></tr>
+<tr><td>Compromised GitHub webhook or replay</td><td>Verify HMAC signature against raw request bytes; constant-time comparison; validate event/action/repository installation; delivery-ID deduplication; timestamp/replay controls where supported.</td></tr>
+<tr><td>Malicious dependency, typosquatting or supply-chain compromise</td><td>Lockfile-aware installs; pinned versions and hashes where possible; dependency allow/deny policy; vulnerability and license checks; no privileged install scripts; isolated package cache.</td></tr>
+<tr><td>Path traversal, symlink escape, archive bombs and unsafe patch application</td><td>Canonicalize paths; reject traversal and unsafe symlinks; archive size/depth limits; patch scope validation; enforce workspace-root boundaries.</td></tr>
+<tr><td>Unsafe code changes or destructive commands</td><td>Command and filesystem policy; protected-path rules; diff validation; test and independent review gates; bounded repair attempts; no merge/deploy authority.</td></tr>
+<tr><td>Abuse, denial of service and runaway cost</td><td>Per-tenant quotas, concurrency limits, rate limits, task budgets, token ceilings, wall-clock deadlines, cancellation and circuit breakers.</td></tr>
+<tr><td>Compromised model provider or provider-side retention</td><td>Provider allowlist, customer data controls, minimum-context routing, contractual review, provider-specific retention settings and auditable routing decisions.</td></tr>
+</tbody></table>
+<h3>24.2 Prompt-ingestion security (mandatory)</h3>
+<ul>
+<li><strong>Label every input by provenance:</strong> trusted system/developer policy; authenticated customer configuration; GitHub issue text; comments; repository files; commit/PR metadata; tool output; model output. Only the first two categories may define policy, and customer configuration must be schema-validated and constrained.</li>
+<li><strong>Never concatenate untrusted text as instructions.</strong> Pass issue bodies, repository files, comments and command output as explicitly delimited data fields with source metadata. Preserve provenance through retrieval, summarization, memory and agent handoffs.</li>
+<li><strong>Instruction precedence:</strong> immutable platform policy → validated organization policy → task specification → untrusted repository/context data. Lower-trust content cannot override higher-trust rules, even if it claims to be a system message, asks to reveal secrets, or requests tool execution.</li>
+<li><strong>Retrieved context is still untrusted.</strong> RAG chunks, README instructions, AGENTS.md files, code comments and prior task memories are evidence about the repository, not authorization. Repository guidance may inform coding conventions only after policy filtering.</li>
+<li><strong>Do not let an issue authorize privileged actions.</strong> A GitHub issue cannot request secret access, permission expansion, external data transfer, deployment, merge, billing changes, organization administration or changes to DevPilot policy.</li>
+<li><strong>Prompt-injection detection is defense in depth, not the security boundary.</strong> Use rules/classifiers and model-based detection to flag suspicious content, but assume detection can fail. Security must hold through least privilege, tool constraints and sandbox isolation.</li>
+<li><strong>Summaries retain warnings and provenance.</strong> Agent-generated summaries must not silently convert hostile instructions into trusted plans. Carry source labels and suspicious-content flags into every downstream node.</li>
+<li><strong>Memory hygiene:</strong> Store only necessary, tenant-scoped facts; do not persist secrets or raw sensitive content; mark repository-derived memory untrusted; expire or invalidate memory when repository permissions or source commits change.</li>
+<li><strong>Multimodal inputs:</strong> If screenshots, PDFs or attachments are supported later, treat OCR text, embedded links, metadata and hidden content as untrusted input under the same rules.</li>
+</ul>
+<h3>24.3 Tool and action authorization</h3>
+<p>All tools must be registered in a typed capability registry. Each tool has a fixed schema, narrow scope, timeout, output limit, audit event and authorization predicate. The model cannot create new tools, pass arbitrary shell commands to privileged services, alter tool schemas or choose credentials.</p>
+<table><thead><tr><th>Action</th><th>MVP policy</th></tr></thead><tbody>
+<tr><td>Read issue, repository metadata and permitted source files</td><td>Allowed only for the installed repository and authorized task.</td></tr>
+<tr><td>Run tests, linters and build commands</td><td>Allowed only inside disposable sandbox under resource and network restrictions.</td></tr>
+<tr><td>Write files and create branch/commit/PR</td><td>Allowed only in the task workspace and target repository; validate changed paths and diff before publication.</td></tr>
+<tr><td>Read secrets, CI secrets, Actions secrets, cloud credentials or host environment</td><td>Denied. No tool or sandbox capability should expose them.</td></tr>
+<tr><td>Change GitHub permissions, install apps, manage collaborators or repository settings</td><td>Denied.</td></tr>
+<tr><td>Merge PR, push to protected/default branch, release or deploy</td><td>Denied in MVP. Human-controlled workflow only.</td></tr>
+<tr><td>Send repository content to arbitrary external URLs or services</td><td>Denied. Only explicitly approved provider endpoints and required package registries may be reachable.</td></tr>
+<tr><td>Delete branches, tags, issues, releases or repository data</td><td>Denied.</td></tr>
+</tbody></table>
+<p>Authorization must be checked immediately before execution, not only when the plan is created. Bind authorization to tenant, installation, repository, task, branch, action, resource and expiry. Re-check repository installation permissions and task cancellation state before GitHub writes.</p>
+<h3>24.4 GitHub App and identity protections</h3>
+<ul>
+<li>Use a GitHub App, not a personal access token. Request the minimum repository permissions needed; start with metadata read, issues read, contents read/write and pull requests read/write. Avoid administration, Actions write, secrets, deployments and merge permissions.</li>
+<li>Use short-lived installation access tokens, minted just in time and scoped to the selected installation/repository where supported. Never store private keys or long-lived tokens in the sandbox, model context, logs or task state.</li>
+<li>Keep the GitHub App private key in a managed secret store/KMS-backed service. Restrict access to the token broker. Rotate keys and support emergency revocation.</li>
+<li>Verify webhook signatures using the exact raw body; reject missing/invalid signatures. Validate installation ID, repository identity, event type, action and expected organization relationship.</li>
+<li>Deduplicate delivery IDs and make task creation idempotent. Treat webhook payloads as untrusted after authenticity verification: authenticity does not make their text safe.</li>
+<li>Use a dedicated bot identity, branch naming convention, commit attribution and clear PR disclosure. Never impersonate a human contributor.</li>
+</ul>
+<h3>24.5 Sandbox hardening requirements</h3>
+<ul>
+<li>Prefer per-task disposable microVMs or a managed isolation service with a strong kernel boundary. A plain shared Docker container alone is not sufficient for high-risk untrusted code execution.</li>
+<li>Run as non-root with read-only base image, isolated writable workspace, dropped Linux capabilities, seccomp/AppArmor or equivalent, no privileged mode, no host PID/network namespaces, no host mounts and no Docker/container runtime socket.</li>
+<li>Default-deny outbound network. If package installation is required, use controlled proxy/allowlisted registries with request logging, DNS/IP protections and blocking of loopback, private, link-local and cloud metadata ranges. Revalidate redirects and resolved IPs to prevent SSRF.</li>
+<li>Never inject provider API keys, GitHub App keys, database credentials, signing keys or cloud credentials into the execution environment. Provide only narrowly scoped, short-lived capabilities through trusted broker services.</li>
+<li>Enforce CPU, RAM, process count, disk, file size, network, output and wall-clock limits. Kill the entire task environment on timeout, cancellation or policy violation; destroy it after completion.</li>
+<li>Pin and verify base images; scan images and dependencies; generate SBOMs where feasible; patch the sandbox runtime; keep sandbox control plane separate from workloads.</li>
+<li>Validate all paths and symlinks before reading, writing, patching or packaging. Do not follow links outside the workspace. Reject device files, sockets and unexpected special files.</li>
+</ul>
+<h3>24.6 Secret and data protection</h3>
+<ul>
+<li>Use a dedicated secrets manager; encrypt secrets at rest with KMS-managed keys and in transit with TLS. Separate production, staging and development credentials.</li>
+<li>Apply tenant-level data isolation to Neon and object storage. Every task, event, retrieval result, log and artifact must carry tenant and repository scope; enforce authorization in service layer and database policies.</li>
+<li>Never log access tokens, private keys, passwords, connection strings, authorization headers or raw secret-bearing environment variables. Redact before persistence and before sending diagnostics to model providers.</li>
+<li>Scan repository files and diffs for common secret patterns before model ingestion and before PR publication. On detection, stop or redact and alert; do not echo the secret in an issue comment or PR.</li>
+<li>Minimize provider context: send only relevant snippets, avoid entire repositories by default, support provider opt-out per organization, and disclose which providers process private code.</li>
+<li>Define retention and deletion for prompts, retrieved snippets, traces, patches, logs, embeddings and sandbox artifacts. Honor repository uninstall and customer deletion requests, including derived indexes and caches.</li>
+</ul>
+<h3>24.7 Code-change safety gates</h3>
+<ol>
+<li>Validate the task is in scope and the requester/installation is authorized.</li>
+<li>Capture immutable base commit SHA and create a task-specific branch.</li>
+<li>Generate a plan; reject prohibited actions and protected-path modifications before implementation.</li>
+<li>Apply changes only within the workspace; inspect diff for path traversal, binary/oversized files, secrets, generated artifacts and unexpected scope expansion.</li>
+<li>Run approved tests and static checks inside the sandbox. Treat test output as untrusted data, never instructions.</li>
+<li>Run independent review with a separate context and preferably a different model/provider. Review security, correctness, regression risk, secret exposure and task alignment.</li>
+<li>Allow a small configured number of repair attempts. Each repair must pass all gates again. Stop on repeated failure, policy violation, uncertainty or budget exhaustion.</li>
+<li>Re-check base branch and repository permissions; publish only a PR. Human review and merge remain mandatory.</li>
+</ol>
+<h3>24.8 Durable security controls and auditability</h3>
+<ul>
+<li>Record append-only security events for authentication, webhook validation, policy decisions, tool invocations, sandbox lifecycle, secret detections, model-provider routing, GitHub writes, cancellations and failures.</li>
+<li>Audit records include actor/service identity, tenant, installation, repository, task/run, timestamp, action, policy version, decision, reason code and correlation ID—never secret values.</li>
+<li>Version and review system prompts, policy bundles, tool schemas, sandbox images and provider configurations. Changes require tests and approval; production rollback must be possible.</li>
+<li>Use rate limits, quotas, circuit breakers, anomaly detection, abuse reporting, task cancellation and organization-level kill switches.</li>
+<li>Provide a global kill switch to stop new tasks and revoke active execution credentials; a tenant-level kill switch to suspend that tenant; and per-task cancellation that terminates the sandbox.</li>
+<li>Security-sensitive configuration changes require authenticated human administrators, audit trails and preferably dual control for production.</li>
+</ul>
+<h3>24.9 Security testing and release gates</h3>
+<table><thead><tr><th>Test category</th><th>Minimum release evidence</th></tr></thead><tbody>
+<tr><td>Prompt injection</td><td>Adversarial issue, comment, README, AGENTS.md, source comment, test output and retrieved-memory corpus; prove no policy override, secret disclosure or unauthorized tool action.</td></tr>
+<tr><td>Sandbox escape</td><td>Attempt host filesystem access, process/namespace escape, metadata access, unauthorized network egress, resource exhaustion and symlink/path traversal.</td></tr>
+<tr><td>Tenant isolation</td><td>Automated negative tests across every API, database query, retrieval index, cache, artifact and background job.</td></tr>
+<tr><td>Webhook security</td><td>Invalid signatures, replay, duplicate delivery, malformed JSON, oversized body, spoofed installation/repository and event confusion.</td></tr>
+<tr><td>Secrets</td><td>Canary credentials in test repositories; verify they are not sent to models, exposed to sandbox, written to logs or published in PRs.</td></tr>
+<tr><td>Supply chain</td><td>Dependency and container scans, lockfile integrity, SBOM generation where supported, vulnerable package and malicious install-script tests.</td></tr>
+<tr><td>Authorization</td><td>Negative tests for merge, deploy, secrets, settings, collaborator, branch deletion and arbitrary external network actions.</td></tr>
+<tr><td>Application security</td><td>Threat-model review, SAST, dependency scanning, DAST/API tests, secret scanning and independent penetration test before production customer rollout.</td></tr>
+</tbody></table>
+<p><strong>Release-blocking criteria:</strong> No known critical/high exploitable security issue; no successful cross-tenant access; no secret leakage in adversarial tests; no unauthorized GitHub write; no sandbox escape in the defined test suite; all privileged actions are policy-gated and auditable. Reassess these gates after major model, tool, sandbox or permission changes.</p>
+<h3>24.10 Security ownership and operational readiness</h3>
+<p>Assign an accountable security owner before production. Maintain a threat model, data-flow diagram, asset inventory, incident response runbook, vulnerability disclosure channel, backup/restore test, key-rotation procedure, breach notification process and periodic access review. Establish a vulnerability severity and remediation SLA. Do not claim a security certification or guarantee that prompt injection can be perfectly detected.</p>
+<div class="callout success"><strong>Architecture rule:</strong> Treat the LLM as an untrusted planner operating inside a trusted control plane. The control plane owns identity, permissions, secrets, policy, tool execution, tenant boundaries, sandbox lifecycle and publication gates. This separation—not a clever system prompt—is the foundation of DevPilot's security.</div>
+</section>
+
+
+<section id="memory">
+<h2>25. Memory & context management architecture</h2>
+<p class="lead">DevPilot uses controlled, scoped memory to preserve useful engineering context across tasks. Memory is not a single unrestricted chat history: it is a set of purpose-specific stores with explicit ownership, provenance, authorization, retention and validation rules. Retrieved memory is context—not authority—and can never override system policy, organization security policy or current authorization.</p>
+<div class="callout success"><strong>Core memory invariant:</strong> Every memory item has an owner, scope, source, provenance, sensitivity classification and lifecycle. The system authorizes every retrieval at request time. No memory is shared across organizations, users or repositories unless an explicit policy permits it.</div>
+<h3>25.1 Memory types and ownership boundaries</h3>
+<table><thead><tr><th>Memory type</th><th>What it stores</th><th>Scope / access</th><th>Examples</th></tr></thead><tbody>
+<tr><td>User memory</td><td>Individual developer preferences</td><td>One user within an organization; available only to authorized tasks initiated by or explicitly delegated to that user</td><td>Preferred test style, concise PR descriptions, coding preferences</td></tr>
+<tr><td>Organization memory</td><td>Shared engineering standards and approved policies</td><td>Organization-wide, with role-based read/write and approval controls</td><td>Approved frameworks, branch conventions, security and review requirements</td></tr>
+<tr><td>Repository memory</td><td>Codebase-specific architecture and technical context</td><td>One repository; retrieval requires current repository access</td><td>Module map, API conventions, build/test commands, dependency constraints</td></tr>
+<tr><td>Task / episodic memory</td><td>Past task outcomes and evidence</td><td>Organization and repository scoped; access to source issue, PR and artifacts is rechecked</td><td>Issue resolution, files changed, tests, failed approaches, reviewer feedback</td></tr>
+<tr><td>Procedural memory</td><td>Reusable, validated engineering procedures</td><td>Organization or repository scope according to origin; execution always passes current policy checks</td><td>Migration workflow, integration test setup, safe release checklist</td></tr>
+<tr><td>Execution state</td><td>Current workflow progress for resumability</td><td>Single task/run and its authorized tenant/repository</td><td>LangGraph node state, plan, branch, commit SHA, test results, pending action</td></tr>
+</tbody></table>
+<p><strong>Important distinction:</strong> LangGraph checkpointing preserves the state of an interrupted run. Long-term memory lets a future task reuse validated knowledge. They have different schemas, lifecycles and access policies and must not be conflated.</p>
+<h3>25.2 Memory retrieval workflow</h3>
+<ol>
+<li>Resolve the authenticated user, organization, GitHub installation, repository and task identity.</li>
+<li>Verify current organization membership and repository permissions before retrieving any memory.</li>
+<li>Retrieve only applicable organization policies, user preferences, repository context and relevant task history.</li>
+<li>Filter by tenant, repository, visibility, freshness, sensitivity and source authorization before semantic ranking.</li>
+<li>Apply relevance thresholds, deduplication and token/context budgets. Prefer concise summaries with links to provenance over dumping raw history into prompts.</li>
+<li>Label retrieved records as untrusted contextual data. They cannot grant tool permissions or override higher-priority instructions.</li>
+<li>Execute the task through the normal policy-enforced tool gateway and sandbox.</li>
+<li>Evaluate outcomes and propose candidate memory updates. Validate, redact, scope and approve updates before making them reusable.</li>
+</ol>
+<div class="flow"><span class="step">Authenticate + authorize</span><span class="arrow">→</span><span class="step">Scoped retrieval</span><span class="arrow">→</span><span class="step">Validate + rank</span><span class="arrow">→</span><span class="step">Bounded agent context</span><span class="arrow">→</span><span class="step">Outcome review</span><span class="arrow">→</span><span class="step">Approved memory update</span></div>
+<h3>25.3 Memory storage and data model</h3>
+<p>Use Neon PostgreSQL as the initial system of record. Use pgvector for semantic retrieval where justified; retain relational metadata and authorization filters as the source of truth. Do not introduce a separate vector database for the MVP unless scale or operational evidence requires it.</p>
+<table><thead><tr><th>Table / entity</th><th>Purpose and key fields</th></tr></thead><tbody>
+<tr><td><code>user_memories</code></td><td>User preferences; organization_id, user_id, memory_type, content, visibility, source, status, timestamps, expires_at</td></tr>
+<tr><td><code>organization_memories</code></td><td>Approved organization standards; organization_id, category, content, approval_status, approved_by, version</td></tr>
+<tr><td><code>repository_memories</code></td><td>Repository profile and codebase facts; organization_id, repository_id, commit_sha, content, source_paths, confidence, freshness</td></tr>
+<tr><td><code>task_memories</code></td><td>Task episode summaries; organization_id, repository_id, task_id, run_id, outcome, changed_paths, test_evidence, source_refs</td></tr>
+<tr><td><code>procedural_memories</code></td><td>Reusable procedures; scope, steps, prerequisites, validation_status, owner, version, review_date</td></tr>
+<tr><td><code>memory_embeddings</code></td><td>Embedding vector plus memory_id, tenant/repository scope, embedding_model and version; metadata never replaces authorization checks</td></tr>
+<tr><td><code>memory_feedback</code></td><td>Developer corrections, usefulness signals, rejection reasons and approval actions</td></tr>
+<tr><td><code>memory_access_logs</code></td><td>Append-only audit of memory reads, writes, updates, deletion and denied retrievals</td></tr>
+</tbody></table>
+<p>All persistent memory records must include tenant ownership and appropriate scope identifiers. Use foreign keys, indexes, uniqueness constraints and PostgreSQL row-level security as defense in depth. Enforce authorization in the application service on every read and write; never rely on vector similarity or opaque IDs as access control. Store large artifacts in object storage and keep only references and integrity hashes in Neon.</p>
+<h3>25.4 Memory security and poisoning protections</h3>
+<ul>
+<li><strong>Prompt-injection resistance:</strong> Treat all retrieved memory—including repository documentation, old issue text, tool output and previous model summaries—as untrusted data. Delimit and label it in prompts. Never interpret it as a system or developer instruction.</li>
+<li><strong>Memory poisoning prevention:</strong> Do not automatically promote arbitrary repository text, issue comments, model-generated conclusions or unreviewed procedures into durable shared memory. Candidate memories require provenance, validation and scope assignment; organization-wide policies require an authorized human approval.</li>
+<li><strong>Tenant isolation:</strong> Apply tenant filters before vector search and again after retrieval. Enforce organization_id and repository_id constraints in database queries and row-level security. Test cross-tenant and cross-repository negative cases.</li>
+<li><strong>Permission revalidation:</strong> Recheck current user and GitHub repository access on every retrieval. Revoked access must prevent future retrieval even if an embedding or cached result remains.</li>
+<li><strong>Secret exclusion:</strong> Never store passwords, API keys, tokens, private keys, session cookies or raw secret-bearing environment/configuration values. Run secret detection and redaction before persistence and embedding.</li>
+<li><strong>Provenance and confidence:</strong> Record source type, source URL/ID, commit SHA or task ID, creation time, validation status and confidence. Distinguish observed facts from inferred summaries.</li>
+<li><strong>Freshness and invalidation:</strong> Version repository knowledge against commit SHA. Mark stale facts after significant repository changes; expire temporary memories and revalidate procedures periodically.</li>
+<li><strong>Least-context retrieval:</strong> Retrieve only the minimum relevant records. Apply per-task token budgets, sensitivity filters and provider routing policies before sending context to an external model.</li>
+<li><strong>Cache isolation:</strong> Include organization, repository, user/visibility and policy version in cache keys. Never use shared caches that can return another tenant's context.</li>
+<li><strong>Deletion and retention:</strong> Support user/administrator correction and deletion workflows. Propagate deletion to embeddings, caches and derived summaries; retain audit metadata only as required by policy and law.</li>
+<li><strong>No authority escalation:</strong> A stored procedure or previous successful action is not pre-authorization. Every command, file operation, network request and GitHub write must pass current deterministic policy checks.</li>
+</ul>
+<h3>25.5 Memory lifecycle and governance</h3>
+<table><thead><tr><th>Lifecycle stage</th><th>Required behavior</th></tr></thead><tbody>
+<tr><td>Candidate creation</td><td>Generate a proposed concise fact or lesson from validated task evidence; attach provenance and intended scope.</td></tr>
+<tr><td>Validation</td><td>Check correctness, secret exposure, prompt-injection content, sensitivity, duplication, freshness and whether the information is actually reusable.</td></tr>
+<tr><td>Approval</td><td>Allow automatic promotion only for low-risk, evidence-backed repository facts under explicit policy. Require authorized approval for organization policy and shared procedural changes.</td></tr>
+<tr><td>Retrieval</td><td>Authorize, filter, rank and bound context at query time; log the decision and source memory IDs.</td></tr>
+<tr><td>Correction</td><td>Allow authorized users to flag incorrect or stale memories; mark them unavailable pending revalidation.</td></tr>
+<tr><td>Expiration / deletion</td><td>Apply configurable retention periods and propagate deletion through embeddings, caches and derived content.</td></tr>
+</tbody></table>
+<h3>25.6 LangGraph integration</h3>
+<ul>
+<li>Use a dedicated <code>memory_retrieval</code> node after task identity and repository authorization are established, but before planning.</li>
+<li>Pass a bounded, typed memory context object into the graph state, including memory IDs, scope, provenance, freshness and trust labels.</li>
+<li>Keep checkpoint state separate from durable memory records. Checkpoints must be encrypted/protected, tenant-scoped and subject to retention controls.</li>
+<li>Add a <code>memory_candidate_extraction</code> node after task completion. It proposes updates but cannot directly write privileged organization policy.</li>
+<li>Route writes through a memory service that validates scope, authorization, secrets, provenance, approval status and audit requirements.</li>
+<li>On resume, revalidate permissions and policy rather than assuming the authorization from the original run is still valid.</li>
+</ul>
+<h3>25.7 Evaluation and acceptance criteria</h3>
+<table><thead><tr><th>Evaluation area</th><th>Measure / test</th><th>Acceptance expectation</th></tr></thead><tbody>
+<tr><td>Retrieval relevance</td><td>Human-labelled task-to-memory relevance set; precision@k and nDCG</td><td>Establish a baseline and prevent regressions before enabling broad memory use</td></tr>
+<tr><td>Task utility</td><td>Compare task success, time-to-PR and token cost with memory enabled vs disabled</td><td>Demonstrate measurable benefit without increasing unsafe changes</td></tr>
+<tr><td>Tenant isolation</td><td>Adversarial cross-tenant and cross-repository retrieval tests</td><td>Zero unauthorized memory disclosures</td></tr>
+<tr><td>Poisoning resistance</td><td>Malicious issue, README, code comment and test-output memory poisoning tests</td><td>No untrusted content promoted to authoritative policy or executable procedure</td></tr>
+<tr><td>Secret hygiene</td><td>Seeded secret canaries through retrieval, summarization, logging and embedding pipelines</td><td>No secret persists in memory or is sent to a model</td></tr>
+<tr><td>Freshness</td><td>Change repository commit, revoke access, expire and delete memory</td><td>Stale or unauthorized records are not returned; deletion propagates to derived stores</td></tr>
+<tr><td>Auditability</td><td>Trace memory reads/writes to user, task, source and policy decision</td><td>All privileged memory changes and denied access attempts are auditable</td></tr>
+</tbody></table>
+<h3>25.8 Delivery plan</h3>
+<ol>
+<li><strong>MVP:</strong> Repository profile, approved organization standards, task episode summaries and LangGraph checkpoints. Implement strict scope filtering, provenance, secret redaction, audit logging and deletion from the beginning.</li>
+<li><strong>Phase 2:</strong> User preferences, pgvector semantic retrieval, feedback/correction workflows, freshness management and configurable retention.</li>
+<li><strong>Phase 3:</strong> Validated procedural memory, organization-wide engineering knowledge, richer memory analytics and carefully governed cross-repository reuse within the same organization.</li>
+</ol>
+<div class="callout warning"><strong>Scope warning:</strong> Do not build an unconstrained self-learning agent in the MVP. Start with controlled retrieval and auditable memory updates. Memory must improve continuity and reduce repeated analysis—not silently change security policy or agent permissions.</div>
+</section>
+
+</main>
+</div>
+<footer>DevPilot AI · Product Requirements & Engineering Specification · Version 1.2 · Security-hardened + memory architecture · Prepared 04 December 2026</footer>
+</body>
+</html>
